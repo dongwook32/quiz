@@ -50,7 +50,8 @@
     .subject-icon svg { width: 24px; height: 24px; }
     .subject-icon[data-course="data-mining"] { color: #42548a; background: #e9edfa; }
     .subject-icon[data-course="seong-sesil"] { color: #785125; background: #fbefdc; }
-    .heading { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.25rem; }
+    .heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .85rem; margin-bottom: 1.25rem; }
+    .heading-identity { display: flex; align-items: center; gap: .85rem; min-width: 0; }
     .heading h1 { font-size: clamp(1.6rem, 4vw, 2.35rem); }
     .heading p { margin-top: .2rem; color: var(--muted); font-size: .9rem; }
     .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, 300px); gap: 1.1rem; align-items: start; }
@@ -126,6 +127,23 @@
     .review summary { font-weight: 700; }
     .review .feedback { margin-top: .55rem; }
     .review .review-prompt { margin-top: .55rem; }
+    .study-chapters { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.15rem; }
+    .study-chapters .btn { min-width: 3.4rem; }
+    .study-group + .study-group { margin-top: 1rem; }
+    .study-group h2 { margin-bottom: .65rem; scroll-margin-top: 1rem; }
+    .study-list { list-style: none; padding: 0; margin: 0; }
+    .study-entry { padding-block: .95rem; }
+    .study-entry:first-child { padding-top: 0; }
+    .study-entry:last-child { padding-bottom: 0; }
+    .study-entry + .study-entry { border-top: 1px solid var(--line); }
+    .study-title { display: flex; align-items: baseline; gap: .65rem; margin-bottom: .45rem; }
+    .study-number { flex: 0 0 auto; color: var(--muted); font-size: .875rem; }
+    .study-title h3 { font-size: 1.05rem; white-space: pre-wrap; }
+    .study-answer { border-inline-start: 3px solid #79a98d; background: #edf6ef; border-radius: 0 8px 8px 0; padding: .55rem .75rem; color: var(--green-dark); font-weight: 700; white-space: pre-wrap; }
+    .study-answer + p, .study-entry .answer-text { margin-top: .45rem; }
+    .study-entry .source { margin-top: .25rem; color: var(--muted); font-size: .875rem; }
+    .study-context { margin-top: .48rem; }
+    .study-context summary { color: var(--green); font-size: .875rem; font-weight: 700; }
     dialog { width: min(420px, calc(100% - 2rem)); padding: 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--ink); }
     dialog::backdrop { background: #13251e80; }
     dialog p { margin-top: .55rem; }
@@ -2572,8 +2590,11 @@
       return `<span class="subject-icon" data-course="${course.id}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${course.icon}</svg></span>`;
     }
 
-    function heading(course, label) {
-      return `<div class="heading">${icon(course)}<div><h1 id="page-title" tabindex="-1">${course.name}</h1><p>${label}</p></div></div>`;
+    function heading(course, label, isStudy = false) {
+      const action = isStudy
+        ? `<a class="btn primary" href="#${course.id}">문제 풀기</a>`
+        : `<a class="btn secondary" href="#${course.id}/study">정답 모아보기</a>`;
+      return `<div class="heading"><div class="heading-identity">${icon(course)}<div><h1 id="page-title" tabindex="-1">${course.name}</h1><p>${label}</p></div></div>${isStudy || banks[course.id].length ? action : ''}</div>`;
     }
 
     function home() {
@@ -2657,19 +2678,64 @@
       return context ? `<pre class="question-text question-context">${escape(context)}</pre>` : '';
     }
 
+    function correctAnswer(question, type, separator = ' / ') {
+      if (type === 'choice') return question.choice.options[question.choice.answer];
+      if (type === 'definition') return question.definition.answer;
+      return question.blank.answers.map(accepted => accepted[0]).join(separator);
+    }
+
+    function explanationNotes(question) {
+      return question.explanation && question.source ? `<p class="answer-text">${escape(question.explanation)}</p><p class="source">출처 · ${escape(question.source)}</p>` : '';
+    }
+
+    function studyEntry(question, index) {
+      const { origin, definition, choice, blank } = question;
+      const type = definition ? 'definition' : choice ? 'choice' : 'blank';
+      const title = question[type].prompt ?? '빈칸 채우기';
+      const answer = correctAnswer(question, type);
+      const blankAnswer = type === 'choice' && blank ? correctAnswer(question, 'blank', ', ') : '';
+      const context = choice?.context ?? (type === 'blank' ? blank.template.replaceAll('{{blank}}', '[빈칸]') : '');
+      return `<li class="study-entry">
+        <div class="study-title"><span class="study-number">${escape(origin?.number ?? index + 1)}번</span><h3>${escape(title)}</h3></div>
+        <p class="study-answer">${type === 'definition' ? '' : '<b>정답</b> '}${escape(answer)}</p>
+        ${blankAnswer && blankAnswer !== answer ? `<p class="answer-text"><b>빈칸 정답</b> ${escape(blankAnswer)}</p>` : ''}
+        ${explanationNotes(question)}
+        ${context ? `<details class="study-context"><summary>${choice ? '문제 코드 보기' : '문제 보기'}</summary>${questionContext(context)}</details>` : ''}
+      </li>`;
+    }
+
+    function studyPage(course) {
+      const bank = banks[course.id];
+      const groups = new Map();
+      bank.forEach((question, index) => {
+        const chapter = question.origin?.chapter ?? null;
+        if (!groups.has(chapter)) groups.set(chapter, []);
+        groups.get(chapter).push(studyEntry(question, index));
+      });
+      const chapters = [...groups.keys()].filter(chapter => chapter !== null);
+      const navigation = chapters.length > 1 ? `<nav class="study-chapters" aria-label="장별 정답 이동">
+        ${chapters.map(chapter => `<button type="button" class="btn secondary" data-study-chapter="${escape(chapter)}">${escape(chapter)}장</button>`).join('')}
+      </nav>` : '';
+      const list = [...groups].map(([chapter, entries]) => {
+        const id = chapter === null ? 'study-list' : `study-chapter-${escape(chapter)}`;
+        return `<section class="panel study-group" aria-labelledby="${id}">
+          <h2 id="${id}" tabindex="-1"${chapter === null ? ' class="sr-only"' : ''}>${chapter === null ? '정답 목록' : `${escape(chapter)}장`}</h2>
+          <ol class="study-list" role="list">${entries.join('')}</ol>
+        </section>`;
+      }).join('');
+      return `${heading(course, `정답 모아보기 · ${bank.length}문항`, true)}${navigation}${list || '<p class="panel">학습 자료가 들어오면 정답을 볼 수 있어요.</p>'}`;
+    }
+
     function feedback(course, item, answer, showExplanation, forReview = false) {
       const { question } = item;
       const grade = gradeAnswer(item, answer);
-      let correct;
+      const correct = correctAnswer(question, item.type);
       let selected;
       if (item.type === 'choice') {
-        correct = question.choice.options[question.choice.answer];
         selected = question.choice.options[answer];
       } else if (item.type === 'definition') {
-        correct = question.definition.answer;
         selected = answer;
       } else {
-        correct = question.blank.answers.map(accepted => accepted[0]).join(' / ');
         selected = answer?.some(value => value.trim()) ? answer.map(value => value.trim() || '—').join(' / ') : '';
       }
       const fullVerse = course.verseRecital && item.type === 'blank' ? question.definition?.answer : '';
@@ -2677,7 +2743,7 @@
         ${forReview ? `<p class="answer-text"><b>내 답</b> ${escape(selected?.trim() || '—')}</p>` : `<p class="status">${statusNames[grade]}</p>`}
         <p class="answer-text"><b>정답</b> ${escape(correct)}</p>
         ${fullVerse ? `<p class="answer-text"><b>구절 전체</b> ${escape(fullVerse)}</p>` : ''}
-        ${showExplanation && question.explanation && question.source ? `<p class="answer-text">${escape(question.explanation)}</p><p class="source">출처 · ${escape(question.source)}</p>` : ''}
+        ${showExplanation ? explanationNotes(question) : ''}
       </div>`;
     }
 
@@ -2734,12 +2800,14 @@
     }
 
     function render(focus = '#page-title') {
-      currentCourse = courses.find(course => `#${course.id}` === location.hash);
+      const hash = location.hash;
+      currentCourse = courses.find(course => hash === `#${course.id}` || hash === `#${course.id}/study`);
+      const isStudy = currentCourse && hash === `#${currentCourse.id}/study`;
       const run = currentCourse && sessions.get(currentCourse.id);
       links.innerHTML = courses.map(course => `<a href="#${course.id}"${currentCourse === course ? ' aria-current="page"' : ''}>${course.name}</a>`).join('');
-      document.title = currentCourse ? `${currentCourse.name} · 기말 퀴즈` : '기말 퀴즈';
-      app.innerHTML = !currentCourse ? home() : !run ? settingsPage(currentCourse) : run.finished ? resultPage(currentCourse, run) : quizPage(currentCourse, run);
-      if (currentCourse && !run) refreshCount(currentCourse);
+      document.title = currentCourse ? `${currentCourse.name} · ${isStudy ? '정답 모아보기' : '기말 퀴즈'}` : '기말 퀴즈';
+      app.innerHTML = !currentCourse ? home() : isStudy ? studyPage(currentCourse) : !run ? settingsPage(currentCourse) : run.finished ? resultPage(currentCourse, run) : quizPage(currentCourse, run);
+      if (currentCourse && !isStudy && !run) refreshCount(currentCourse);
       if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
     }
 
@@ -2811,6 +2879,13 @@
     });
 
     app.addEventListener('click', event => {
+      const studyChapter = event.target.closest('[data-study-chapter]');
+      if (studyChapter) {
+        const heading = document.getElementById(`study-chapter-${studyChapter.dataset.studyChapter}`);
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView();
+        return;
+      }
       const button = event.target.closest('[data-action]');
       if (!button) return;
       const course = currentCourse;
