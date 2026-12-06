@@ -1,0 +1,2851 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>기말 퀴즈</title>
+  <style>
+    :root { color-scheme: light; --ink: #182720; --muted: #516157; --paper: #f6f8f5; --line: #dce6de; --green: #145a40; --green-dark: #104530; --accent: #dcf0e3; --white: #fff; --wrong: #a42d40; --radius: 21px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; min-width: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    button, input, textarea { font: inherit; }
+    button, a, input, textarea, summary { -webkit-tap-highlight-color: transparent; }
+    button, summary { cursor: pointer; }
+    button:disabled { cursor: default; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid #347eae; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    :where(h1,h2,h3,p) { margin: 0; }
+    h1,h2,h3 { line-height: 1.25; letter-spacing: -.045em; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .wrap { width: min(100% - 3rem, 1100px); margin-inline: auto; }
+    .top { background: #fff; border-bottom: 1px solid var(--line); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-weight: 800; text-decoration: none; white-space: nowrap; letter-spacing: -.045em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; background: var(--green); color: white; border-radius: 10px; }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .links { display: flex; flex-wrap: wrap; gap: .2rem; }
+    .links a { padding: .45rem .65rem; font-size: .875rem; border-radius: 8px; text-decoration: none; color: var(--muted); }
+    .links a:is(:hover,[aria-current]) { color: var(--green-dark); background: #eaf3ec; }
+    main { padding-block: 2.5rem 4rem; }
+    .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 260px; overflow: hidden; padding: clamp(1.5rem, 5vw, 3.6rem); border-radius: 27px; color: #fff; background: #154831; }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.15rem); }
+    .hero p { color: #e1f3e8; margin-top: .8rem; font-size: clamp(.98rem, 2vw, 1.12rem); }
+    .hero-art { position: absolute; z-index: -1; inset: 0 0 0 auto; width: 45%; color: #c2e9cd; opacity: .84; }
+    .hero-art span { position: absolute; display: block; width: 212px; height: 165px; border: 1px solid #8abea0; border-radius: 19px; background: #1c5740; transform: rotate(-13deg); }
+    .hero-art span:first-child { right: 21%; top: 22%; background: #1b5941; }
+    .hero-art span:nth-child(2) { right: 13%; top: 26%; background: #286c4c; transform: rotate(9deg); }
+    .hero-art .sheet { right: 16%; top: 21%; background: #d5edde; border: 0; color: #204f3a; transform: rotate(-8deg); box-shadow: 0 15px 36px #092a2080; }
+    .sheet::before { content: ''; position: absolute; inset: 28px 26px auto 28px; height: 9px; width: 49%; border-radius: 6px; background: currentColor; box-shadow: 0 33px 0 -2px #7aad92, 0 55px 0 -2px #7aad92, 0 77px 0 -2px #7aad92; }
+    .sheet::after { content: '✓'; display: grid; place-items: center; position: absolute; right: 22px; bottom: 24px; width: 41px; height: 41px; border-radius: 50%; font-size: 1.5rem; font-weight: 800; background: #2e684a; color: white; }
+    .subject-section { margin-top: 2rem; }
+    .subject-section h2 { margin-bottom: .9rem; font-size: 1.35rem; }
+    .course-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .course-card { display: grid; align-content: start; gap: .7rem; min-height: 172px; padding: 1.2rem; color: inherit; text-decoration: none; background: white; border: 1px solid var(--line); border-radius: var(--radius); }
+    .course-card:hover { border-color: var(--green); box-shadow: 0 7px 24px #12372910; }
+    .course-card h3 { font-size: 1.18rem; }
+    .course-card p { color: var(--muted); font-size: .9rem; }
+    .subject-icon { width: 45px; height: 45px; display: inline-grid; place-items: center; flex: 0 0 auto; border-radius: 13px; color: #185d45; background: #e2f1e9; }
+    .subject-icon svg { width: 24px; height: 24px; }
+    .subject-icon[data-course="data-mining"] { color: #42548a; background: #e9edfa; }
+    .subject-icon[data-course="seong-sesil"] { color: #785125; background: #fbefdc; }
+    .heading { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.25rem; }
+    .heading h1 { font-size: clamp(1.6rem, 4vw, 2.35rem); }
+    .heading p { margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(235px, 300px); gap: 1.1rem; align-items: start; }
+    .panel { padding: clamp(1rem, 3vw, 1.6rem); background: white; border: 1px solid var(--line); border-radius: var(--radius); }
+    .panel h2 { font-size: 1.24rem; }
+    fieldset { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+    legend { padding: 0; margin-bottom: .55rem; font-weight: 700; }
+    .setting { padding-block: 1rem; }
+    .setting:first-child { padding-top: 0; }
+    .setting + .setting { border-top: 1px solid var(--line); }
+    .setting:last-child { padding-bottom: 0; }
+    .segments { display: flex; gap: .45rem; flex-wrap: wrap; }
+    .segment { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .75rem; font-size: .9rem; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+    .segment:has(input:checked) { color: var(--green-dark); background: #eef8f1; border-color: #71a687; font-weight: 700; }
+    :is(.segment,.choice,.switch):has(input:focus-visible) { outline: 3px solid #347eae; outline-offset: 3px; }
+    .switch { display: flex; gap: .75rem; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; border-radius: 8px; }
+    .switch + .switch { margin-top: .25rem; }
+    .switch:has(input:disabled) { cursor: default; color: var(--muted); }
+    .knob { position: relative; flex: 0 0 40px; height: 24px; border-radius: 100px; background: #dbe5de; }
+    .knob::after { content: ''; position: absolute; top: 4px; left: 4px; width: 16px; height: 16px; background: white; border-radius: 50%; }
+    .switch input:checked + .knob { background: var(--green); }
+    .switch input:checked + .knob::after { left: 20px; }
+    .switch input:disabled + .knob { opacity: .5; }
+    .summary-panel { background: #eaf4ed; border-color: #d5e6db; }
+    .summary-panel p { margin-block: .65rem 1rem; color: var(--muted); }
+    .btn { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; padding: .55rem .95rem; border: 1px solid transparent; border-radius: 10px; font-weight: 700; line-height: 1.35; text-decoration: none; }
+    .btn.primary { background: var(--green); color: white; }
+    .btn.primary:hover:not(:disabled) { background: var(--green-dark); }
+    .btn.secondary { background: white; color: var(--green-dark); border-color: #bccfc2; }
+    .btn.secondary:hover:not(:disabled) { background: #eef6f1; }
+    .btn:disabled { background: #e6ede8; border-color: transparent; color: #53675c; }
+    .summary-panel .btn { width: 100%; }
+    .progress-line { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; color: var(--muted); font-size: .875rem; font-weight: 700; margin-bottom: 1rem; }
+    progress { flex: 1 1 100px; width: 100%; height: .55rem; border: 0; border-radius: 20px; overflow: hidden; background: #e3ebe5; color: var(--green); }
+    progress::-webkit-progress-bar { background: #e3ebe5; }
+    progress::-webkit-progress-value { background: var(--green); border-radius: 20px; }
+    progress::-moz-progress-bar { background: var(--green); border-radius: 20px; }
+    .question-type { color: var(--green); font-size: .875rem; margin-bottom: .55rem; font-weight: 700; }
+    .question-text { white-space: pre-wrap; }
+    .question-context { margin-top: .75rem; padding: .85rem; border: 1px solid var(--line); border-radius: 10px; background: #f6f9f6; font: .9rem/1.65 Consolas, "D2Coding", "Malgun Gothic", monospace; word-break: normal; }
+    .choices { display: grid; gap: .55rem; margin-top: 1rem; }
+    .choice { display: flex; align-items: flex-start; gap: .75rem; border: 1px solid var(--line); border-radius: 10px; min-height: 48px; padding: .55rem .7rem; cursor: pointer; }
+    .choice:has(input:checked) { border-color: #71a687; background: #edf7f0; }
+    .choice:has(input:disabled) { cursor: default; }
+    .choice[data-grade="correct"] { border-color: #80ac91; background: #eaf6ed; }
+    .choice[data-grade="incorrect"] { border-color: #c58088; background: #fbf0f1; }
+    .choice span:last-child { white-space: pre-wrap; min-width: 0; }
+    .option-index { flex: 0 0 26px; display: grid; place-items: center; height: 26px; background: #e8efe9; border-radius: 7px; font-size: .875rem; font-weight: 700; }
+    .blank { display: inline-block; vertical-align: middle; width: min(15ch, 100%); min-height: 42px; margin: .25rem .18rem; padding: .28rem .55rem; background: #f4faf5; color: var(--ink); border: 1px solid #86aa92; border-radius: 8px; font-size: 1rem; font-weight: 500; }
+    .blank:disabled { opacity: 1; }
+    .verse-text { line-height: 1.9; }
+    .definition-input { display: block; width: 100%; min-height: 6.75rem; margin-top: .8rem; padding: .65rem .8rem; resize: vertical; background: #f4faf5; color: var(--ink); border: 1px solid #86aa92; border-radius: 10px; }
+    .definition-input:disabled { opacity: 1; }
+    .definition-hint { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
+    .feedback { margin-top: 1rem; padding: .9rem; border-radius: 11px; border: 1px solid var(--line); background: #f0f6f2; }
+    .feedback p + p { margin-top: .35rem; }
+    .feedback .status { font-weight: 800; }
+    .feedback[data-grade="correct"] .status { color: var(--green-dark); }
+    .feedback[data-grade="incorrect"] .status { color: var(--wrong); }
+    .feedback .source { color: var(--muted); font-size: .875rem; }
+    .answer-text { white-space: pre-wrap; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .actions .end { margin-inline-start: auto; }
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: .35rem; margin-block: .75rem; }
+    .nav-grid button { min-height: 40px; padding: .25rem; border: 1px solid var(--line); color: var(--ink); background: #fff; border-radius: 8px; }
+    .nav-grid button[data-filled="true"] { background: #e1efe5; }
+    .nav-grid button[aria-current] { color: white; background: var(--green); border-color: var(--green); }
+    .rail-actions { display: grid; gap: .45rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem; margin-block: 1rem; }
+    .stat { padding: .65rem; background: #f2f7f3; border-radius: 11px; color: var(--muted); font-size: .875rem; }
+    .stat strong { display: block; color: var(--ink); font-size: 1.5rem; }
+    .review { margin-top: .65rem; border: 1px solid var(--line); padding: .65rem .85rem; border-radius: 10px; }
+    .review summary { font-weight: 700; }
+    .review .feedback { margin-top: .55rem; }
+    .review .review-prompt { margin-top: .55rem; }
+    dialog { width: min(420px, calc(100% - 2rem)); padding: 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: white; color: var(--ink); }
+    dialog::backdrop { background: #13251e80; }
+    dialog p { margin-top: .55rem; }
+    @media (max-width: 740px) { .cols { grid-template-columns: minmax(0, 1fr); } .hero-art { opacity: .35; } .hero-art span { right: 8% !important; } .wrap { width: min(100% - 2rem, 1100px); } }
+    @media (max-width: 550px) { main { padding-top: 1.4rem; } .nav { align-items: flex-start; flex-direction: column; gap: .45rem; padding-block: .7rem; } .links a { padding-inline: .4rem; } .course-grid { grid-template-columns: 1fr; gap: .7rem; } .course-card { grid-template-columns: auto minmax(0, 1fr); align-items: center; min-height: 84px; column-gap: .85rem; row-gap: .15rem; } .course-card .subject-icon { grid-row: span 2; } .hero-art { display: none; } .hero { min-height: 190px; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C9.5 4.8 6.5 4.7 3.5 5.7v12.1c3-1 6-.9 8.5.9 2.5-1.8 5.5-1.9 8.5-.9V5.7c-3-1-6-.9-8.5.9V18"/><path d="m15 12 1.4 1.4 2.3-2.5"/></svg></span>기말 퀴즈</a>
+      <nav class="links" id="links" aria-label="과목 페이지"></nav>
+    </div>
+  </header>
+  <main class="wrap" id="app"></main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-text"></p>
+      <div class="actions">
+        <button type="submit" value="cancel" class="btn secondary" autofocus>취소</button>
+        <button type="submit" value="confirm" class="btn primary end" id="dialog-confirm"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Each question can have choice, blank, and/or definition. Choice answers are zero-based indices.
+       For each {{blank}}, list accepted answers in the corresponding answers array.
+       Provide explanation and source together when the explanation is supported by the material. -->
+  <script type="application/json" id="question-bank">
+  {
+  "ai-web": [
+    {
+      "id": "ai-01",
+      "origin": {
+        "page": 1,
+        "number": 1
+      },
+      "choice": {
+        "prompt": "Circuit Breaker의 정의로 알맞은 것은?",
+        "options": [
+          "외부 장애 발생 시 요청 호출을 즉시 차단하여 연쇄 장애 전파를 막는 장애 격리 패턴",
+          "MSA 환경에서 각 서비스의 로컬 트랜잭션과 실패 시 보상 트랜잭션을 연결해 데이터 일관성을 유지하는 패턴",
+          "트래픽이나 시스템 부하에 따라 서버 자원을 자동으로 확장하거나 축소하는 인프라 기술",
+          "클라이언트의 모든 요청을 받아 라우팅, 인증/인가, SSL 종단 등을 처리하는 단일 관문"
+        ],
+        "answer": 0
+      },
+      "blank": {
+        "prompt": "Circuit Breaker",
+        "template": "외부 장애 발생 시 {{blank}}을 즉시 차단하여 {{blank}}를 막는 장애 격리 패턴",
+        "answers": [
+          [
+            "요청 호출",
+            "요청호출"
+          ],
+          [
+            "연쇄 장애 전파",
+            "연쇄장애전파"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Circuit Breaker",
+        "answer": "외부 장애 발생 시 요청 호출을 즉시 차단하여 연쇄 장애 전파를 막는 장애 격리 패턴"
+      },
+      "explanation": "암기 핵심어 · 요청 호출 / 연쇄 장애 전파",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 1번"
+    },
+    {
+      "id": "ai-02",
+      "origin": {
+        "page": 1,
+        "number": 2
+      },
+      "choice": {
+        "prompt": "Kafka의 정의로 알맞은 것은?",
+        "options": [
+          "지리적으로 분산된 캐시 서버를 통해 사용자와 가까운 위치에서 정적 콘텐츠를 빠르게 전송하는 네트워크 시스템",
+          "대량의 실시간 이벤트를 고성능으로 게시·구독하여 분산 저장하는 이벤트 스트리밍 플랫폼",
+          "대용량 데이터의 부하를 줄이기 위해 특정 기준(샤드 키)에 따라 데이터를 여러 독립된 DB로 수평 분할하는 기술",
+          "시스템 내부 상태를 Metrics, Logs, Traces를 통해 다각도로 관찰하고 추론하는 능력"
+        ],
+        "answer": 1
+      },
+      "blank": {
+        "prompt": "Kafka",
+        "template": "대량의 실시간 이벤트를 고성능으로 {{blank}}하여 분산 저장하는 {{blank}} 플랫폼",
+        "answers": [
+          [
+            "게시·구독",
+            "게시 구독",
+            "게시구독"
+          ],
+          [
+            "이벤트 스트리밍",
+            "이벤트스트리밍"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Kafka",
+        "answer": "대량의 실시간 이벤트를 고성능으로 게시·구독하여 분산 저장하는 이벤트 스트리밍 플랫폼"
+      },
+      "explanation": "암기 핵심어 · 게시·구독 / 이벤트 스트리밍",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 2번"
+    },
+    {
+      "id": "ai-03",
+      "origin": {
+        "page": 1,
+        "number": 3
+      },
+      "choice": {
+        "prompt": "Load Balancing의 정의로 알맞은 것은?",
+        "options": [
+          "지리적으로 분산된 캐시 서버를 통해 사용자와 가까운 위치에서 정적 콘텐츠를 빠르게 전송하는 네트워크 시스템",
+          "트래픽이나 시스템 부하에 따라 서버 자원을 자동으로 확장하거나 축소하는 인프라 기술",
+          "특정 서버에 트래픽이 집중되어 과부하가 걸리지 않도록 여러 서버에 네트워크 트래픽을 균등하게 분산시키는 기술",
+          "클라이언트의 모든 요청을 받아 라우팅, 인증/인가, SSL 종단 등을 처리하는 단일 관문"
+        ],
+        "answer": 2
+      },
+      "blank": {
+        "prompt": "Load Balancing",
+        "template": "특정 서버에 트래픽이 집중되어 과부하가 걸리지 않도록 여러 서버에 {{blank}}을 {{blank}}시키는 기술",
+        "answers": [
+          [
+            "네트워크 트래픽",
+            "네트워크트래픽"
+          ],
+          [
+            "균등하게 분산",
+            "균등하게분산"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Load Balancing",
+        "answer": "특정 서버에 트래픽이 집중되어 과부하가 걸리지 않도록 여러 서버에 네트워크 트래픽을 균등하게 분산시키는 기술"
+      },
+      "explanation": "암기 핵심어 · 네트워크 트래픽 / 균등하게 분산",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 3번"
+    },
+    {
+      "id": "ai-04",
+      "origin": {
+        "page": 1,
+        "number": 4
+      },
+      "choice": {
+        "prompt": "Bounded Context의 정의로 알맞은 것은?",
+        "options": [
+          "MSA 환경에서 각 서비스의 로컬 트랜잭션과 실패 시 보상 트랜잭션을 연결해 데이터 일관성을 유지하는 패턴",
+          "동적으로 생성되고 사라지는 MSA 환경에서 각 서비스의 네트워크 위치를 자동으로 등록하고 탐지해 주는 메커니즘",
+          "애플리케이션을 독립적으로 배포 및 확장 가능한 소규모 서비스 집합으로 분할하는 아키텍처",
+          "비즈니스 도메인 중심 설계 및 유비쿼터스 언어가 통용되는 경계 맥락"
+        ],
+        "answer": 3
+      },
+      "blank": {
+        "prompt": "Bounded Context",
+        "template": "{{blank}} 중심 설계 및 {{blank}}가 통용되는 경계 맥락",
+        "answers": [
+          [
+            "비즈니스 도메인",
+            "비즈니스도메인"
+          ],
+          [
+            "유비쿼터스 언어",
+            "유비쿼터스언어"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Bounded Context",
+        "answer": "비즈니스 도메인 중심 설계 및 유비쿼터스 언어가 통용되는 경계 맥락"
+      },
+      "explanation": "암기 핵심어 · 비즈니스 도메인 / 유비쿼터스 언어",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 4번"
+    },
+    {
+      "id": "ai-05",
+      "origin": {
+        "page": 1,
+        "number": 5
+      },
+      "choice": {
+        "prompt": "CDN(Content Delivery Network)의 정의로 알맞은 것은?",
+        "options": [
+          "지리적으로 분산된 캐시 서버를 통해 사용자와 가까운 위치에서 정적 콘텐츠를 빠르게 전송하는 네트워크 시스템",
+          "특정 서버에 트래픽이 집중되어 과부하가 걸리지 않도록 여러 서버에 네트워크 트래픽을 균등하게 분산시키는 기술",
+          "트래픽이나 시스템 부하에 따라 서버 자원을 자동으로 확장하거나 축소하는 인프라 기술",
+          "컨테이너화된 애플리케이션의 자동 배포, 스케일링, 상태 관리를 제공하는 오케스트레이션 플랫폼"
+        ],
+        "answer": 0
+      },
+      "blank": {
+        "prompt": "CDN(Content Delivery Network)",
+        "template": "지리적으로 분산된 {{blank}}를 통해 사용자와 가까운 위치에서 {{blank}}를 빠르게 전송하는 네트워크 시스템",
+        "answers": [
+          [
+            "캐시 서버",
+            "캐시서버"
+          ],
+          [
+            "정적 콘텐츠",
+            "정적콘텐츠"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "CDN(Content Delivery Network)",
+        "answer": "지리적으로 분산된 캐시 서버를 통해 사용자와 가까운 위치에서 정적 콘텐츠를 빠르게 전송하는 네트워크 시스템"
+      },
+      "explanation": "암기 핵심어 · 캐시 서버 / 정적 콘텐츠",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 5번"
+    },
+    {
+      "id": "ai-06",
+      "origin": {
+        "page": 1,
+        "number": 6
+      },
+      "choice": {
+        "prompt": "SAGA Pattern의 정의로 알맞은 것은?",
+        "options": [
+          "외부 장애 발생 시 요청 호출을 즉시 차단하여 연쇄 장애 전파를 막는 장애 격리 패턴",
+          "MSA 환경에서 각 서비스의 로컬 트랜잭션과 실패 시 보상 트랜잭션을 연결해 데이터 일관성을 유지하는 패턴",
+          "비즈니스 도메인 중심 설계 및 유비쿼터스 언어가 통용되는 경계 맥락",
+          "대용량 데이터의 부하를 줄이기 위해 특정 기준(샤드 키)에 따라 데이터를 여러 독립된 DB로 수평 분할하는 기술"
+        ],
+        "answer": 1
+      },
+      "blank": {
+        "prompt": "SAGA Pattern",
+        "template": "MSA 환경에서 각 서비스의 {{blank}}과 실패 시 {{blank}}을 연결해 데이터 일관성을 유지하는 패턴",
+        "answers": [
+          [
+            "로컬 트랜잭션",
+            "로컬트랜잭션"
+          ],
+          [
+            "보상 트랜잭션",
+            "보상트랜잭션"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "SAGA Pattern",
+        "answer": "MSA 환경에서 각 서비스의 로컬 트랜잭션과 실패 시 보상 트랜잭션을 연결해 데이터 일관성을 유지하는 패턴"
+      },
+      "explanation": "암기 핵심어 · 로컬 트랜잭션 / 보상 트랜잭션",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 6번"
+    },
+    {
+      "id": "ai-07",
+      "origin": {
+        "page": 1,
+        "number": 7
+      },
+      "choice": {
+        "prompt": "Sharding의 정의로 알맞은 것은?",
+        "options": [
+          "대량의 실시간 이벤트를 고성능으로 게시·구독하여 분산 저장하는 이벤트 스트리밍 플랫폼",
+          "MSA 환경에서 각 서비스의 로컬 트랜잭션과 실패 시 보상 트랜잭션을 연결해 데이터 일관성을 유지하는 패턴",
+          "대용량 데이터의 부하를 줄이기 위해 특정 기준(샤드 키)에 따라 데이터를 여러 독립된 DB로 수평 분할하는 기술",
+          "트래픽이나 시스템 부하에 따라 서버 자원을 자동으로 확장하거나 축소하는 인프라 기술"
+        ],
+        "answer": 2
+      },
+      "blank": {
+        "prompt": "Sharding",
+        "template": "대용량 데이터의 부하를 줄이기 위해 특정 기준({{blank}})에 따라 데이터를 여러 독립된 DB로 {{blank}}하는 기술",
+        "answers": [
+          [
+            "샤드 키",
+            "샤드키"
+          ],
+          [
+            "수평 분할",
+            "수평분할"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Sharding",
+        "answer": "대용량 데이터의 부하를 줄이기 위해 특정 기준(샤드 키)에 따라 데이터를 여러 독립된 DB로 수평 분할하는 기술"
+      },
+      "explanation": "암기 핵심어 · 샤드 키 / 수평 분할",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 7번"
+    },
+    {
+      "id": "ai-08",
+      "origin": {
+        "page": 1,
+        "number": 8
+      },
+      "choice": {
+        "prompt": "mTLS의 정의로 알맞은 것은?",
+        "options": [
+          "외부 장애 발생 시 요청 호출을 즉시 차단하여 연쇄 장애 전파를 막는 장애 격리 패턴",
+          "코드와 의존성을 하나로 패키징하여 OS 커널 수준에서 격리 실행하는 불변 단위",
+          "클라이언트의 모든 요청을 받아 라우팅, 인증/인가, SSL 종단 등을 처리하는 단일 관문",
+          "통신하는 양쪽 서비스가 서로의 증명서를 상호 검증하여 전송 구간을 TLS로 암호화하는 보안 프로토콜"
+        ],
+        "answer": 3
+      },
+      "blank": {
+        "prompt": "mTLS",
+        "template": "통신하는 양쪽 서비스가 서로의 {{blank}}를 상호 검증하여 전송 구간을 {{blank}}로 암호화하는 보안 프로토콜",
+        "answers": [
+          [
+            "증명서"
+          ],
+          [
+            "TLS"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "mTLS",
+        "answer": "통신하는 양쪽 서비스가 서로의 증명서를 상호 검증하여 전송 구간을 TLS로 암호화하는 보안 프로토콜"
+      },
+      "explanation": "암기 핵심어 · 증명서 / TLS",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 8번"
+    },
+    {
+      "id": "ai-09",
+      "origin": {
+        "page": 1,
+        "number": 9
+      },
+      "choice": {
+        "prompt": "Observability의 정의로 알맞은 것은?",
+        "options": [
+          "시스템 내부 상태를 Metrics, Logs, Traces를 통해 다각도로 관찰하고 추론하는 능력",
+          "대량의 실시간 이벤트를 고성능으로 게시·구독하여 분산 저장하는 이벤트 스트리밍 플랫폼",
+          "동적으로 생성되고 사라지는 MSA 환경에서 각 서비스의 네트워크 위치를 자동으로 등록하고 탐지해 주는 메커니즘",
+          "컨테이너화된 애플리케이션의 자동 배포, 스케일링, 상태 관리를 제공하는 오케스트레이션 플랫폼"
+        ],
+        "answer": 0
+      },
+      "blank": {
+        "prompt": "Observability",
+        "template": "시스템 내부 상태를 {{blank}}, {{blank}}, {{blank}}를 통해 다각도로 관찰하고 추론하는 능력",
+        "answers": [
+          [
+            "Metrics"
+          ],
+          [
+            "Logs"
+          ],
+          [
+            "Traces"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Observability",
+        "answer": "시스템 내부 상태를 Metrics, Logs, Traces를 통해 다각도로 관찰하고 추론하는 능력"
+      },
+      "explanation": "암기 핵심어 · Metrics / Logs / Traces",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 9번"
+    },
+    {
+      "id": "ai-10",
+      "origin": {
+        "page": 1,
+        "number": 10
+      },
+      "choice": {
+        "prompt": "Auto Scaling의 정의로 알맞은 것은?",
+        "options": [
+          "특정 서버에 트래픽이 집중되어 과부하가 걸리지 않도록 여러 서버에 네트워크 트래픽을 균등하게 분산시키는 기술",
+          "트래픽이나 시스템 부하에 따라 서버 자원을 자동으로 확장하거나 축소하는 인프라 기술",
+          "대용량 데이터의 부하를 줄이기 위해 특정 기준(샤드 키)에 따라 데이터를 여러 독립된 DB로 수평 분할하는 기술",
+          "컨테이너화된 애플리케이션의 자동 배포, 스케일링, 상태 관리를 제공하는 오케스트레이션 플랫폼"
+        ],
+        "answer": 1
+      },
+      "blank": {
+        "prompt": "Auto Scaling",
+        "template": "트래픽이나 시스템 부하에 따라 {{blank}}을 자동으로 {{blank}}하는 인프라 기술",
+        "answers": [
+          [
+            "서버 자원",
+            "서버자원"
+          ],
+          [
+            "확장하거나 축소",
+            "확장하거나축소"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Auto Scaling",
+        "answer": "트래픽이나 시스템 부하에 따라 서버 자원을 자동으로 확장하거나 축소하는 인프라 기술"
+      },
+      "explanation": "암기 핵심어 · 서버 자원 / 확장하거나 축소",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 10번"
+    },
+    {
+      "id": "ai-11",
+      "origin": {
+        "page": 1,
+        "number": 11
+      },
+      "choice": {
+        "prompt": "Service Discovery의 정의로 알맞은 것은?",
+        "options": [
+          "특정 서버에 트래픽이 집중되어 과부하가 걸리지 않도록 여러 서버에 네트워크 트래픽을 균등하게 분산시키는 기술",
+          "애플리케이션을 독립적으로 배포 및 확장 가능한 소규모 서비스 집합으로 분할하는 아키텍처",
+          "동적으로 생성되고 사라지는 MSA 환경에서 각 서비스의 네트워크 위치를 자동으로 등록하고 탐지해 주는 메커니즘",
+          "클라이언트의 모든 요청을 받아 라우팅, 인증/인가, SSL 종단 등을 처리하는 단일 관문"
+        ],
+        "answer": 2
+      },
+      "blank": {
+        "prompt": "Service Discovery",
+        "template": "동적으로 생성되고 사라지는 MSA 환경에서 각 서비스의 {{blank}}를 자동으로 {{blank}}해 주는 메커니즘",
+        "answers": [
+          [
+            "네트워크 위치",
+            "네트워크위치"
+          ],
+          [
+            "등록하고 탐지",
+            "등록하고탐지"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Service Discovery",
+        "answer": "동적으로 생성되고 사라지는 MSA 환경에서 각 서비스의 네트워크 위치를 자동으로 등록하고 탐지해 주는 메커니즘"
+      },
+      "explanation": "암기 핵심어 · 네트워크 위치 / 등록하고 탐지",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 11번"
+    },
+    {
+      "id": "ai-12",
+      "origin": {
+        "page": 1,
+        "number": 12
+      },
+      "choice": {
+        "prompt": "Microservices의 정의로 알맞은 것은?",
+        "options": [
+          "비즈니스 도메인 중심 설계 및 유비쿼터스 언어가 통용되는 경계 맥락",
+          "동적으로 생성되고 사라지는 MSA 환경에서 각 서비스의 네트워크 위치를 자동으로 등록하고 탐지해 주는 메커니즘",
+          "코드와 의존성을 하나로 패키징하여 OS 커널 수준에서 격리 실행하는 불변 단위",
+          "애플리케이션을 독립적으로 배포 및 확장 가능한 소규모 서비스 집합으로 분할하는 아키텍처"
+        ],
+        "answer": 3
+      },
+      "blank": {
+        "prompt": "Microservices",
+        "template": "애플리케이션을 {{blank}} 가능한 {{blank}} 집합으로 분할하는 아키텍처",
+        "answers": [
+          [
+            "독립적으로 배포 및 확장",
+            "독립적으로배포및확장"
+          ],
+          [
+            "소규모 서비스",
+            "소규모서비스"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Microservices",
+        "answer": "애플리케이션을 독립적으로 배포 및 확장 가능한 소규모 서비스 집합으로 분할하는 아키텍처"
+      },
+      "explanation": "암기 핵심어 · 독립적으로 배포 및 확장 / 소규모 서비스",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 12번"
+    },
+    {
+      "id": "ai-13",
+      "origin": {
+        "page": 1,
+        "number": 13
+      },
+      "choice": {
+        "prompt": "Container의 정의로 알맞은 것은?",
+        "options": [
+          "코드와 의존성을 하나로 패키징하여 OS 커널 수준에서 격리 실행하는 불변 단위",
+          "비즈니스 도메인 중심 설계 및 유비쿼터스 언어가 통용되는 경계 맥락",
+          "애플리케이션을 독립적으로 배포 및 확장 가능한 소규모 서비스 집합으로 분할하는 아키텍처",
+          "컨테이너화된 애플리케이션의 자동 배포, 스케일링, 상태 관리를 제공하는 오케스트레이션 플랫폼"
+        ],
+        "answer": 0
+      },
+      "blank": {
+        "prompt": "Container",
+        "template": "{{blank}}을 하나로 패키징하여 {{blank}} 수준에서 격리 실행하는 불변 단위",
+        "answers": [
+          [
+            "코드와 의존성",
+            "코드와의존성"
+          ],
+          [
+            "OS 커널",
+            "OS커널"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Container",
+        "answer": "코드와 의존성을 하나로 패키징하여 OS 커널 수준에서 격리 실행하는 불변 단위"
+      },
+      "explanation": "암기 핵심어 · 코드와 의존성 / OS 커널",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 13번"
+    },
+    {
+      "id": "ai-14",
+      "origin": {
+        "page": 1,
+        "number": 14
+      },
+      "choice": {
+        "prompt": "API Gateway의 정의로 알맞은 것은?",
+        "options": [
+          "특정 서버에 트래픽이 집중되어 과부하가 걸리지 않도록 여러 서버에 네트워크 트래픽을 균등하게 분산시키는 기술",
+          "클라이언트의 모든 요청을 받아 라우팅, 인증/인가, SSL 종단 등을 처리하는 단일 관문",
+          "통신하는 양쪽 서비스가 서로의 증명서를 상호 검증하여 전송 구간을 TLS로 암호화하는 보안 프로토콜",
+          "동적으로 생성되고 사라지는 MSA 환경에서 각 서비스의 네트워크 위치를 자동으로 등록하고 탐지해 주는 메커니즘"
+        ],
+        "answer": 1
+      },
+      "blank": {
+        "prompt": "API Gateway",
+        "template": "클라이언트의 모든 요청을 받아 {{blank}}, {{blank}}, {{blank}} 등을 처리하는 단일 관문",
+        "answers": [
+          [
+            "라우팅"
+          ],
+          [
+            "인증/인가",
+            "인증 / 인가",
+            "인증·인가"
+          ],
+          [
+            "SSL 종단",
+            "SSL종단"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "API Gateway",
+        "answer": "클라이언트의 모든 요청을 받아 라우팅, 인증/인가, SSL 종단 등을 처리하는 단일 관문"
+      },
+      "explanation": "암기 핵심어 · 라우팅 / 인증/인가 / SSL 종단",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 14번"
+    },
+    {
+      "id": "ai-15",
+      "origin": {
+        "page": 1,
+        "number": 15
+      },
+      "choice": {
+        "prompt": "Kubernetes의 정의로 알맞은 것은?",
+        "options": [
+          "트래픽이나 시스템 부하에 따라 서버 자원을 자동으로 확장하거나 축소하는 인프라 기술",
+          "애플리케이션을 독립적으로 배포 및 확장 가능한 소규모 서비스 집합으로 분할하는 아키텍처",
+          "컨테이너화된 애플리케이션의 자동 배포, 스케일링, 상태 관리를 제공하는 오케스트레이션 플랫폼",
+          "코드와 의존성을 하나로 패키징하여 OS 커널 수준에서 격리 실행하는 불변 단위"
+        ],
+        "answer": 2
+      },
+      "blank": {
+        "prompt": "Kubernetes",
+        "template": "컨테이너화된 애플리케이션의 {{blank}}, {{blank}}, {{blank}}를 제공하는 오케스트레이션 플랫폼",
+        "answers": [
+          [
+            "자동 배포",
+            "자동배포"
+          ],
+          [
+            "스케일링"
+          ],
+          [
+            "상태 관리",
+            "상태관리"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "Kubernetes",
+        "answer": "컨테이너화된 애플리케이션의 자동 배포, 스케일링, 상태 관리를 제공하는 오케스트레이션 플랫폼"
+      },
+      "explanation": "암기 핵심어 · 자동 배포 / 스케일링 / 상태 관리",
+      "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 15번"
+    }
+  ],
+  "data-mining": [
+    {
+      "id": "dm-07-01",
+      "origin": {
+        "chapter": 7,
+        "page": 1,
+        "number": 1
+      },
+      "choice": {
+        "prompt": "rvest 패키지는 웹문서를 읽고 특정 위치의 데이터를 추출하는데 유용하다.",
+        "options": [
+          "참",
+          "거짓"
+        ],
+        "answer": 0
+      },
+      "blank": {
+        "template": "{{blank}} 패키지는 웹문서를 읽고 특정 위치의 데이터를 추출하는 데 유용하다.",
+        "answers": [
+          [
+            "rvest"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "rvest 예제는 read_html()로 HTML 문서를 읽고, html_nodes()로 대상 위치를 찾은 뒤 html_text()로 그 안의 문자를 추출한다. 따라서 지문의 설명은 참이다.",
+      "source": "7장 「웹스크래핑」 슬라이드 9, 10"
+    },
+    {
+      "id": "dm-07-02",
+      "origin": {
+        "chapter": 7,
+        "page": 1,
+        "number": 2
+      },
+      "choice": {
+        "prompt": "HTML 태그와 class명으로 문자를 추출하는 코드에서 ①, ②에 들어갈 것은?",
+        "options": [
+          ".name, li",
+          ".name, ul",
+          "li, .name",
+          "ul, .name"
+        ],
+        "answer": 0,
+        "context": "다음은 web.html 문서의 일부이다.\n\n\u003cul class=\"name\" id=\"1234\">\n  \u003cli> 장발장 \\t\u003c/li>\n  \u003cli> 자베르 \\t\u003c/li>\n  \u003cli> 팡틴 \\t\u003c/li>\n\u003c/ul>\n\nurl \u003c- \"web.html\"\nhtml \u003c- read_html(url, encoding = \"utf-8\")\ntxt \u003c- html_nodes(html, ①, ②) %>% html_text()"
+      },
+      "blank": {
+        "template": "HTML 태그와 class명으로 문자를 추출하시오.\n\n다음은 web.html 문서의 일부이다.\n\n\u003cul class=\"name\" id=\"1234\">\n  \u003cli> 장발장 \\t\u003c/li>\n  \u003cli> 자베르 \\t\u003c/li>\n  \u003cli> 팡틴 \\t\u003c/li>\n\u003c/ul>\n\nurl \u003c- \"web.html\"\nhtml \u003c- read_html(url, encoding = \"utf-8\")\ntxt \u003c- html_nodes(html, {{blank}}, {{blank}}) %>% html_text()",
+        "answers": [
+          [
+            ".name"
+          ],
+          [
+            "li"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "클래스 선택자는 이름 앞에 점을 붙인다. 먼저 .name으로 class=\"name\"인 목록을 찾고, 그 안의 li 항목을 선택하므로 순서는 .name, li이다.",
+      "source": "7장 「웹스크래핑」 슬라이드 10, 17"
+    },
+    {
+      "id": "dm-07-03",
+      "origin": {
+        "chapter": 7,
+        "page": 2,
+        "number": 3
+      },
+      "choice": {
+        "prompt": "DOM(Document Object Model)은 구조화된 문서(XML, HTML 등)의 표현 형식으로 프로그래밍 언어가 특정 부분에 쉽게 접근할 수 있도록 하며, 노드 트리(node tree)로 표현된다.",
+        "options": [
+          "참",
+          "거짓"
+        ],
+        "answer": 0
+      },
+      "blank": {
+        "template": "{{blank}}(Document Object Model)은 구조화된 문서(XML, HTML 등)를 노드 트리로 표현하는 방식이다.",
+        "answers": [
+          [
+            "DOM",
+            "Document Object Model",
+            "문서 객체 모델"
+          ]
+        ],
+        "caseSensitive": false
+      },
+      "explanation": "DOM은 HTML이나 XML의 요소와 텍스트를 계층적인 노드 트리로 표현한다. 프로그램은 이 구조를 따라가며 원하는 요소에 접근할 수 있다.",
+      "source": "7장 「웹스크래핑」 슬라이드 4, 6"
+    },
+    {
+      "id": "dm-07-04",
+      "origin": {
+        "chapter": 7,
+        "page": 2,
+        "number": 4
+      },
+      "choice": {
+        "prompt": "웹 크롤링은 웹 사이트로부터 웹문서를 다운로드 받아 필요한 정보를 추출하는 기술을 말한다",
+        "options": [
+          "참",
+          "거짓"
+        ],
+        "answer": 1
+      },
+      "blank": {
+        "template": "웹 사이트에서 웹문서를 받아 필요한 정보를 추출하는 기술을 {{blank}}이라고 한다.",
+        "answers": [
+          [
+            "웹 스크래핑",
+            "웹스크래핑",
+            "스크래핑"
+          ]
+        ],
+        "caseSensitive": false
+      },
+      "explanation": "강의에서는 웹 크롤링을 링크 정보의 자동 수집으로, 웹 스크래핑을 웹문서에서 필요한 정보를 추출하는 작업으로 설명한다. 지문은 웹 스크래핑의 정의에 해당하므로 거짓이다.",
+      "source": "7장 「웹스크래핑」 슬라이드 3"
+    },
+    {
+      "id": "dm-07-05",
+      "origin": {
+        "chapter": 7,
+        "page": 2,
+        "number": 5
+      },
+      "choice": {
+        "prompt": "HTML 태그와 id명으로 문자를 추출하는 코드에서 ①, ②에 들어갈 것은?",
+        "options": [
+          "li, #name",
+          "#1234, li",
+          "li, #1234",
+          "#name, li"
+        ],
+        "answer": 1,
+        "context": "다음은 web.html 문서의 일부이다.\n\n\u003cul class=\"name\" id=\"1234\">\n  \u003cli> 장발장 \\t\u003c/li>\n  \u003cli> 자베르 \\t\u003c/li>\n  \u003cli> 팡틴 \\t\u003c/li>\n\u003c/ul>\n\nurl \u003c- \"web.html\"\nhtml \u003c- read_html(url, encoding = \"utf-8\")\ntxt \u003c- html_nodes(html, ①, ②) %>% html_text()"
+      },
+      "blank": {
+        "template": "HTML 태그와 id명으로 문자를 추출하시오.\n\n다음은 web.html 문서의 일부이다.\n\n\u003cul class=\"name\" id=\"1234\">\n  \u003cli> 장발장 \\t\u003c/li>\n  \u003cli> 자베르 \\t\u003c/li>\n  \u003cli> 팡틴 \\t\u003c/li>\n\u003c/ul>\n\nurl \u003c- \"web.html\"\nhtml \u003c- read_html(url, encoding = \"utf-8\")\ntxt \u003c- html_nodes(html, {{blank}}, {{blank}}) %>% html_text()",
+        "answers": [
+          [
+            "#1234"
+          ],
+          [
+            "li"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "ID 선택자는 이름 앞에 #을 붙인다. #1234로 id=\"1234\"인 목록을 찾고, 그 안의 항목은 li로 선택하므로 순서는 #1234, li이다.",
+      "source": "7장 「웹스크래핑」 슬라이드 10, 13"
+    },
+    {
+      "id": "dm-07-06",
+      "origin": {
+        "chapter": 7,
+        "page": 3,
+        "number": 6
+      },
+      "choice": {
+        "prompt": "HTML 태그만으로 문자를 추출하는 코드에서 ①, ②에 들어갈 것은?",
+        "options": [
+          "li, class",
+          "ul, li",
+          "li, ul",
+          "class, li"
+        ],
+        "answer": 1,
+        "context": "다음은 web.html 문서의 일부이다.\n\n\u003cul class=\"name\" id=\"1234\">\n  \u003cli> 장발장 \\t\u003c/li>\n  \u003cli> 자베르 \\t\u003c/li>\n  \u003cli> 팡틴 \\t\u003c/li>\n\u003c/ul>\n\nurl \u003c- \"web.html\"\nhtml \u003c- read_html(url, encoding = \"utf-8\")\ntxt \u003c- html_nodes(html, ①, ②) %>% html_text()"
+      },
+      "blank": {
+        "template": "HTML 태그만으로 문자를 추출하시오.\n\n다음은 web.html 문서의 일부이다.\n\n\u003cul class=\"name\" id=\"1234\">\n  \u003cli> 장발장 \\t\u003c/li>\n  \u003cli> 자베르 \\t\u003c/li>\n  \u003cli> 팡틴 \\t\u003c/li>\n\u003c/ul>\n\nurl \u003c- \"web.html\"\nhtml \u003c- read_html(url, encoding = \"utf-8\")\ntxt \u003c- html_nodes(html, {{blank}}, {{blank}}) %>% html_text()",
+        "answers": [
+          [
+            "ul"
+          ],
+          [
+            "li"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "태그로 선택할 때는 바깥 요소부터 안쪽 요소로 경로를 잡는다. 순서 없는 목록의 바깥 태그는 ul이고 각 항목의 태그는 li이므로 순서는 ul, li이다.",
+      "source": "7장 「웹스크래핑」 슬라이드 10"
+    },
+    {
+      "id": "dm-09-01",
+      "origin": {
+        "chapter": 9,
+        "page": 1,
+        "number": 1
+      },
+      "choice": {
+        "prompt": "[7]에 적절한 것은?",
+        "options": [
+          "verb",
+          "nouns",
+          "noun",
+          "verbs"
+        ],
+        "answer": 1,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- {{blank}}(iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "nouns"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "nouns()는 텍스트에서 명사를 추출한다. 강의에서는 뉴스 설명에 적용했고, 이 문제에서는 같은 함수를 뉴스 제목에 적용한 결과를 news.nouns에 담는다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 19"
+    },
+    {
+      "id": "dm-09-02",
+      "origin": {
+        "chapter": 9,
+        "page": 2,
+        "number": 2
+      },
+      "choice": {
+        "prompt": "[11]에 적절한 것은?",
+        "options": [
+          "-nouns.df$Freq",
+          "noun.df$Freq",
+          "nouns.df$Freq",
+          "-noun.df$Freq"
+        ],
+        "answer": 0,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order({{blank}}), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "-nouns.df$Freq"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "order()는 기본적으로 작은 값부터 정렬한다. 빈도 열 Freq에 마이너스를 붙여 order(-nouns.df$Freq)로 정렬하면 원래 빈도가 큰 명사가 앞에 온다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 22, 23"
+    },
+    {
+      "id": "dm-09-03",
+      "origin": {
+        "chapter": 9,
+        "page": 3,
+        "number": 3
+      },
+      "choice": {
+        "prompt": "[4]에 적절한 것은?",
+        "options": [
+          "text",
+          "url",
+          "query",
+          "doc"
+        ],
+        "answer": 0,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse({{blank}})\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "text"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "xmlParse()에 넣는 값은 getURL()이 받은 XML 응답이다. 강의에서는 이 응답을 doc에, 문제에서는 text에 저장하므로 빈칸은 text이다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 14, 15"
+    },
+    {
+      "id": "dm-09-04",
+      "origin": {
+        "chapter": 9,
+        "page": 4,
+        "number": 4
+      },
+      "choice": {
+        "prompt": "[1] 에 적절한 것은?",
+        "options": [
+          "메타버스",
+          "버스메타",
+          "\"메타버스\"",
+          "\"버스메타\""
+        ],
+        "answer": 2,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv({{blank}}, \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "\"메타버스\"",
+            "'메타버스'"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "강의 예제의 검색어 \"제임스 웹\"은 따옴표로 감싼 문자열로 iconv()에 전달한다. 같은 자리에 문제의 검색어를 넣으면 \"메타버스\"가 된다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 13, 14"
+    },
+    {
+      "id": "dm-09-05",
+      "origin": {
+        "chapter": 9,
+        "page": 5,
+        "number": 5
+      },
+      "choice": {
+        "prompt": "[6]에 적절한 것은 df[,1] 또는 df$title 이다.",
+        "options": [
+          "참",
+          "거짓"
+        ],
+        "answer": 0,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- {{blank}}\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "df[,1]",
+            "df[, 1]",
+            "df$title"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "뉴스 응답을 변환한 데이터프레임에서 첫 열의 이름이 title이다. df[,1]은 위치로, df$title은 이름으로 이 열을 선택하므로 두 표현 모두 뉴스 제목을 가져온다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 15, 16"
+    },
+    {
+      "id": "dm-09-06",
+      "origin": {
+        "chapter": 9,
+        "page": 6,
+        "number": 6
+      },
+      "choice": {
+        "prompt": "[10]에 적절한 것은?",
+        "options": [
+          "square",
+          "rectangle",
+          "table",
+          "chart"
+        ],
+        "answer": 2,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- {{blank}}(nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "table"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "table()은 벡터에 같은 값이 몇 번씩 나오는지 센다. 명사를 모은 nouns.all에 적용하면 명사별 등장 횟수를 얻을 수 있다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 21, 22"
+    },
+    {
+      "id": "dm-09-07",
+      "origin": {
+        "chapter": 9,
+        "page": 7,
+        "number": 7
+      },
+      "choice": {
+        "prompt": "[2] 에 적절한 것은?",
+        "options": [
+          "RetrieveUrl",
+          "searchUrl",
+          "FindUrl",
+          "LookUrl"
+        ],
+        "answer": 1,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste({{blank}}, \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "searchUrl"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "searchUrl에는 뉴스 검색 API의 기본 주소가 들어 있다. paste()는 이 주소 뒤에 검색어를 담은 ?query=와 출력 개수를 정하는 &display=20을 이어 붙인다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 13, 14"
+    },
+    {
+      "id": "dm-09-08",
+      "origin": {
+        "chapter": 9,
+        "page": 8,
+        "number": 8
+      },
+      "choice": {
+        "prompt": "[5]에 적절한 것은?",
+        "options": [
+          "\"item\"",
+          "\"/item\"",
+          "\"//item\""
+        ],
+        "answer": 2,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, {{blank}}))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "\"//item\"",
+            "'//item'"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "getNodeSet()은 XPath로 지정한 XML 노드를 고른다. \"//item\"은 문서 안의 item 요소들을 찾고, xmlToDataFrame()은 그 뉴스 항목들을 데이터프레임으로 바꾼다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 15"
+    },
+    {
+      "id": "dm-09-09",
+      "origin": {
+        "chapter": 9,
+        "page": 9,
+        "number": 9
+      },
+      "choice": {
+        "prompt": "[3] 에 적절한 것은?",
+        "options": [
+          "getUrl",
+          "getURL",
+          "takeUrl",
+          "takeURL"
+        ],
+        "answer": 1,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- {{blank}}(url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "getURL"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "강의 예제는 RCurl의 getURL()에 요청 URL과 헤더를 전달해 XML 응답을 받는다. 함수 이름에서 URL 세 글자의 대문자 표기까지 맞춰야 한다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 13, 14"
+    },
+    {
+      "id": "dm-09-10",
+      "origin": {
+        "chapter": 9,
+        "page": 10,
+        "number": 10
+      },
+      "choice": {
+        "prompt": "[9-1]과 [9-2]에 적절한 것은?",
+        "options": [
+          "list, news.nouns",
+          "unlist, news.noun",
+          "unlist, news.nouns",
+          "list, news.noun"
+        ],
+        "answer": 2,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- {{blank}}({{blank}}, use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "unlist"
+          ],
+          [
+            "news.nouns"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "news.nouns에는 뉴스별로 추출한 명사가 리스트에 담겨 있다. unlist(news.nouns, use.names=F)로 그 리스트를 하나의 벡터로 펼치면 뒤에서 전체 빈도를 셀 수 있다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 19, 20"
+    },
+    {
+      "id": "dm-09-11",
+      "origin": {
+        "chapter": 9,
+        "page": 11,
+        "number": 11
+      },
+      "choice": {
+        "prompt": "[8]에 적절한 것은?",
+        "options": [
+          "start",
+          "display",
+          "title",
+          "link"
+        ],
+        "answer": 2,
+        "context": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv([8], \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]"
+      },
+      "blank": {
+        "template": "네이버 뉴스 API로 ‘메타버스’에 관한 뉴스를 검색하고 분석한다.\n\n1. 뉴스를 검색하는 코드를 완성하시오.\n… 생략 …\nsearchUrl \u003c- \"https://openapi.naver.com/v1/search/news.xml\"\nClient_ID \u003c- \"...\"\nClient_Secret \u003c- \"...\"\nquery \u003c- URLencode(iconv([1], \"UTF-8\"))\nurl \u003c- paste([2], \"?query=\", query, \"&display=20\", sep=\"\")\nlibrary(RCurl)\ntext \u003c- [3](url,\n  httpheader = c('Content-Type' = \"application/xml\",\n    'X-Naver-Client-Id' = Client_ID,\n    'X-Naver-Client-Secret' = Client_Secret), .encoding = \"UTF-8\")\n\n2. XML 문서에서 뉴스 제목을 추출하는 코드를 완성하시오.\nxmlFile \u003c- xmlParse([4])\ndf \u003c- xmlToDataFrame(getNodeSet(xmlFile, [5]))\ntitle \u003c- [6]\n\n3. 뉴스 제목에서 가장 많이 나타나는 명사를 찾는 코드를 완성하시오.\nnews.nouns \u003c- [7](iconv({{blank}}, \"utf-8\"))\nnouns.all \u003c- [9-1]([9-2], use.names=F)\nnouns.freq \u003c- [10](nouns.all)\nnouns.df \u003c- data.frame(nouns.freq)\nnouns.df.sort \u003c- nouns.df[order([11]), ]\n# 최대 빈도수의 명사\nnouns.freq.max \u003c- nouns.df[1, 1]",
+        "answers": [
+          [
+            "title"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "title에는 앞 단계에서 꺼낸 뉴스 제목이 들어 있다. 제목에서 명사를 찾으려면 iconv()로 인코딩을 맞출 대상도 title이어야 한다.",
+      "source": "9장 「네이버 오픈 API」 슬라이드 16, 19"
+    },
+    {
+      "id": "dm-10-01",
+      "origin": {
+        "chapter": 10,
+        "page": 1,
+        "number": 1
+      },
+      "choice": {
+        "prompt": "[7]에 적절한 것은?",
+        "options": [
+          "나이",
+          "성별",
+          "학년",
+          "학과"
+        ],
+        "answer": 1,
+        "context": "df 데이터프레임의 2, 3, 5열 간 분포 및 상관계수 비교를 위해 페어 플롯을 출력하시오. 분포도에서 성별로 색을 구분하시오.\n\nggpairs(data=[5], columns=[6], aes(color=[7], alpha=0.5),\n  upper=list(continuous=wrap(\"cor\", size=2)))"
+      },
+      "blank": {
+        "template": "df 데이터프레임의 2, 3, 5열 간 분포 및 상관계수 비교를 위해 페어 플롯을 출력하시오. 분포도에서 성별로 색을 구분하시오.\n\nggpairs(data=[5], columns=[6], aes(color={{blank}}, alpha=0.5),\n  upper=list(continuous=wrap(\"cor\", size=2)))",
+        "answers": [
+          [
+            "성별"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "ggpairs() 예제에서 aes(color=Species)는 붓꽃 종별로 색을 나눈다. 이 문제의 그룹 기준은 성별이므로 같은 자리에 성별을 넣는다.",
+      "source": "10장 「데이터 전처리」 슬라이드 16"
+    },
+    {
+      "id": "dm-10-02",
+      "origin": {
+        "chapter": 10,
+        "page": 1,
+        "number": 2
+      },
+      "choice": {
+        "prompt": "[11]에 적절한 것은?",
+        "options": [
+          "mean(df&X)",
+          "median(df&Y)",
+          "mean(df&Y)",
+          "median(df&X)"
+        ],
+        "answer": 0,
+        "context": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 결측치가 있는 행 삭제\ndf \u003c- [8](df)\n# X열이 유한한 값을 갖는 모든 행을 추출하고, X, Y열만 추출\ndf \u003c- subset(df, [9], select=[10])\n# X값이 0일 때, X열의 평균값으로 수정\ndf$X[df$X==0] \u003c- [11]"
+      },
+      "blank": {
+        "template": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 결측치가 있는 행 삭제\ndf \u003c- [8](df)\n# X열이 유한한 값을 갖는 모든 행을 추출하고, X, Y열만 추출\ndf \u003c- subset(df, [9], select=[10])\n# X값이 0일 때, X열의 평균값으로 수정\ndf$X[df$X==0] \u003c- {{blank}}",
+        "answers": [
+          [
+            "mean(df$X)",
+            "mean(df&X)"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "강의는 조건으로 바꿀 값을 고르고 mean()에 해당 열을 넣어 평균으로 대체한다. 문제에서는 df$X[df$X==0]을 mean(df$X)로 바꾼다. 퀴즈 정답표의 mean(df&X)에서 열을 꺼내는 기호는 강의 코드처럼 $로 써야 한다.",
+      "source": "10장 「데이터 전처리」 슬라이드 20, 21"
+    },
+    {
+      "id": "dm-10-03",
+      "origin": {
+        "chapter": 10,
+        "page": 2,
+        "number": 3
+      },
+      "choice": {
+        "prompt": "[3] 에 적절한 것은?",
+        "options": [
+          "colSum",
+          "rowSum",
+          "colSums",
+          "rowSums"
+        ],
+        "answer": 2,
+        "context": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 각 열별 빈 문자열 확인\nempty \u003c- apply(df, 2, [2])\n# 열별 결측치 수\n[3]([4](df))"
+      },
+      "blank": {
+        "template": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 각 열별 빈 문자열 확인\nempty \u003c- apply(df, 2, [2])\n# 열별 결측치 수\n{{blank}}([4](df))",
+        "answers": [
+          [
+            "colSums"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "is.na(df)는 셀마다 결측 여부를 TRUE 또는 FALSE로 표시한다. colSums()는 열마다 TRUE를 1로 더하므로 colSums(is.na(df))가 각 열의 결측치 수이다.",
+      "source": "10장 「데이터 전처리」 슬라이드 10"
+    },
+    {
+      "id": "dm-10-04",
+      "origin": {
+        "chapter": 10,
+        "page": 2,
+        "number": 4
+      },
+      "choice": {
+        "prompt": "[9]에 적절한 것은?",
+        "options": [
+          "is.finite(y)",
+          "is.infinite(y)",
+          "is.finite(x)",
+          "is.infinite(x)"
+        ],
+        "answer": 2,
+        "context": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 결측치가 있는 행 삭제\ndf \u003c- [8](df)\n# X열이 유한한 값을 갖는 모든 행을 추출하고, X, Y열만 추출\ndf \u003c- subset(df, [9], select=[10])\n# X값이 0일 때, X열의 평균값으로 수정\ndf$X[df$X==0] \u003c- [11]"
+      },
+      "blank": {
+        "template": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 결측치가 있는 행 삭제\ndf \u003c- [8](df)\n# X열이 유한한 값을 갖는 모든 행을 추출하고, X, Y열만 추출\ndf \u003c- subset(df, {{blank}}, select=[10])\n# X값이 0일 때, X열의 평균값으로 수정\ndf$X[df$X==0] \u003c- [11]",
+        "answers": [
+          [
+            "is.finite(x)",
+            "is.finite(X)"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "subset()의 행 조건 자리에 is.finite()를 쓰면 해당 열의 값이 유한한 행만 남는다. 퀴즈 보기에는 is.finite(x)로 인쇄되어 있고, 지문과 강의 예제의 열 이름 X에 맞춘 실제 코드는 is.finite(X)이다.",
+      "source": "10장 「데이터 전처리」 슬라이드 11, 19"
+    },
+    {
+      "id": "dm-10-05",
+      "origin": {
+        "chapter": 10,
+        "page": 3,
+        "number": 5
+      },
+      "choice": {
+        "prompt": "[2] 에 적절한 것은?",
+        "options": [
+          "znchar",
+          "null",
+          "nzchar",
+          "empty"
+        ],
+        "answer": 2,
+        "context": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 각 열별 빈 문자열 확인\nempty \u003c- apply(df, 2, [2])\n# 열별 결측치 수\n[3]([4](df))"
+      },
+      "blank": {
+        "template": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 각 열별 빈 문자열 확인\nempty \u003c- apply(df, 2, {{blank}})\n# 열별 결측치 수\n[3]([4](df))",
+        "answers": [
+          [
+            "nzchar"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "nzchar()는 각 문자열에 문자가 하나라도 있으면 TRUE, 빈 문자열이면 FALSE를 반환한다. apply(df, 2, nzchar)는 두 번째 차원인 열마다 이 검사를 적용한다.",
+      "source": "10장 「데이터 전처리」 슬라이드 8"
+    },
+    {
+      "id": "dm-10-06",
+      "origin": {
+        "chapter": 10,
+        "page": 3,
+        "number": 6
+      },
+      "choice": {
+        "prompt": "[10]에 적절한 것은?",
+        "options": [
+          "c(Y, X)",
+          "b(Y, X)",
+          "c(X, Y)",
+          "b(X, Y)"
+        ],
+        "answer": 2,
+        "context": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 결측치가 있는 행 삭제\ndf \u003c- [8](df)\n# X열이 유한한 값을 갖는 모든 행을 추출하고, X, Y열만 추출\ndf \u003c- subset(df, [9], select=[10])\n# X값이 0일 때, X열의 평균값으로 수정\ndf$X[df$X==0] \u003c- [11]"
+      },
+      "blank": {
+        "template": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 결측치가 있는 행 삭제\ndf \u003c- [8](df)\n# X열이 유한한 값을 갖는 모든 행을 추출하고, X, Y열만 추출\ndf \u003c- subset(df, [9], select={{blank}})\n# X값이 0일 때, X열의 평균값으로 수정\ndf$X[df$X==0] \u003c- [11]",
+        "answers": [
+          [
+            "c(X, Y)",
+            "c(X,Y)"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "subset()에서 두 번째 인수로 남길 행을 고르고, select로 남길 열을 지정한다. 강의의 select=c(W, X)와 같은 방식으로 이 문제에서는 select=c(X, Y)를 쓴다.",
+      "source": "10장 「데이터 전처리」 슬라이드 19"
+    },
+    {
+      "id": "dm-10-07",
+      "origin": {
+        "chapter": 10,
+        "page": 4,
+        "number": 7
+      },
+      "choice": {
+        "prompt": "[6]에 적절한 것은 c(2,3,5) 이다",
+        "options": [
+          "참",
+          "거짓"
+        ],
+        "answer": 0,
+        "context": "df 데이터프레임의 2, 3, 5열 간 분포 및 상관계수 비교를 위해 페어 플롯을 출력하시오. 분포도에서 성별로 색을 구분하시오.\n\nggpairs(data=[5], columns=[6], aes(color=[7], alpha=0.5),\n  upper=list(continuous=wrap(\"cor\", size=2)))"
+      },
+      "blank": {
+        "template": "df 데이터프레임의 2, 3, 5열 간 분포 및 상관계수 비교를 위해 페어 플롯을 출력하시오. 분포도에서 성별로 색을 구분하시오.\n\nggpairs(data=[5], columns={{blank}}, aes(color=[7], alpha=0.5),\n  upper=list(continuous=wrap(\"cor\", size=2)))",
+        "answers": [
+          [
+            "c(2,3,5)",
+            "c(2, 3, 5)"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "ggpairs()의 columns 인수는 비교에 포함할 열 위치를 정한다. 강의에서는 연속된 열을 1:4로 지정했다. 이 문제의 열은 2, 3, 5이므로 c(2,3,5)가 맞다.",
+      "source": "10장 「데이터 전처리」 슬라이드 15, 16"
+    },
+    {
+      "id": "dm-10-08",
+      "origin": {
+        "chapter": 10,
+        "page": 4,
+        "number": 8
+      },
+      "choice": {
+        "prompt": "[4]에 적절한 것은?",
+        "options": [
+          "was.na",
+          "is.na",
+          "was.an",
+          "is.an"
+        ],
+        "answer": 1,
+        "context": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 각 열별 빈 문자열 확인\nempty \u003c- apply(df, 2, [2])\n# 열별 결측치 수\n[3]([4](df))"
+      },
+      "blank": {
+        "template": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 각 열별 빈 문자열 확인\nempty \u003c- apply(df, 2, [2])\n# 열별 결측치 수\n[3]({{blank}}(df))",
+        "answers": [
+          [
+            "is.na"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "is.na()는 값마다 결측 여부를 확인한다. 결측값에는 TRUE가 표시되므로 열별 합계를 구하기 전에 is.na(df)를 사용한다.",
+      "source": "10장 「데이터 전처리」 슬라이드 10"
+    },
+    {
+      "id": "dm-10-09",
+      "origin": {
+        "chapter": 10,
+        "page": 5,
+        "number": 9
+      },
+      "choice": {
+        "prompt": "[8]에 적절한 것은?",
+        "options": [
+          "ni.delete",
+          "ni.omit",
+          "na.omit",
+          "na.delete"
+        ],
+        "answer": 2,
+        "context": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 결측치가 있는 행 삭제\ndf \u003c- [8](df)\n# X열이 유한한 값을 갖는 모든 행을 추출하고, X, Y열만 추출\ndf \u003c- subset(df, [9], select=[10])\n# X값이 0일 때, X열의 평균값으로 수정\ndf$X[df$X==0] \u003c- [11]"
+      },
+      "blank": {
+        "template": "다음 df 데이터프레임에 대해 주석문에 따른 코드를 완성하시오.\n\n# 결측치가 있는 행 삭제\ndf \u003c- {{blank}}(df)\n# X열이 유한한 값을 갖는 모든 행을 추출하고, X, Y열만 추출\ndf \u003c- subset(df, [9], select=[10])\n# X값이 0일 때, X열의 평균값으로 수정\ndf$X[df$X==0] \u003c- [11]",
+        "answers": [
+          [
+            "na.omit"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "na.omit(df)는 결측값이 있는 행을 제외한 데이터프레임을 반환한다. 따라서 df \u003c- na.omit(df)로 결과를 다시 저장하면 NA나 NaN이 있는 행이 제거된다.",
+      "source": "10장 「데이터 전처리」 슬라이드 17"
+    },
+    {
+      "id": "dm-10-10",
+      "origin": {
+        "chapter": 10,
+        "page": 5,
+        "number": 10
+      },
+      "choice": {
+        "prompt": "다음 중 데이터 프레임의 구조를 파악하는 함수는?",
+        "options": [
+          "summary()",
+          "nzchar()",
+          "data.frame()",
+          "str()"
+        ],
+        "answer": 3
+      },
+      "blank": {
+        "template": "데이터프레임의 구조를 파악하는 함수는 {{blank}}이다.",
+        "answers": [
+          [
+            "str()",
+            "str"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "str(df)를 실행하면 데이터프레임의 행 수, 변수 수, 각 열의 자료형을 확인할 수 있다. summary()는 최솟값, 중앙값 같은 요약 통계를 확인할 때 쓴다.",
+      "source": "10장 「데이터 전처리」 슬라이드 7"
+    },
+    {
+      "id": "dm-10-11",
+      "origin": {
+        "chapter": 10,
+        "page": 6,
+        "number": 11
+      },
+      "choice": {
+        "prompt": "[5]에 적절한 것은?",
+        "options": [
+          "df2",
+          "df",
+          "df3",
+          "df1"
+        ],
+        "answer": 1,
+        "context": "df 데이터프레임의 2, 3, 5열 간 분포 및 상관계수 비교를 위해 페어 플롯을 출력하시오. 분포도에서 성별로 색을 구분하시오.\n\nggpairs(data=[5], columns=[6], aes(color=[7], alpha=0.5),\n  upper=list(continuous=wrap(\"cor\", size=2)))"
+      },
+      "blank": {
+        "template": "df 데이터프레임의 2, 3, 5열 간 분포 및 상관계수 비교를 위해 페어 플롯을 출력하시오. 분포도에서 성별로 색을 구분하시오.\n\nggpairs(data={{blank}}, columns=[6], aes(color=[7], alpha=0.5),\n  upper=list(continuous=wrap(\"cor\", size=2)))",
+        "answers": [
+          [
+            "df"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "ggpairs()의 data 인수에는 그래프를 만들 데이터프레임을 준다. 강의가 iris를 전달한 것처럼, 문제에서 지정한 데이터프레임 df를 전달한다.",
+      "source": "10장 「데이터 전처리」 슬라이드 15, 16"
+    },
+    {
+      "id": "dm-11-01",
+      "origin": {
+        "chapter": 11,
+        "page": 1,
+        "number": 1
+      },
+      "choice": {
+        "prompt": "\u003c10>에 적절한 것은?",
+        "options": [
+          "ball.A=='성공'",
+          "ball.A=='실패'",
+          "ball.B=='실패'",
+          "ball.B=='성공"
+        ],
+        "answer": 3,
+        "context": "자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(\u003c8-1>, \u003c8-2>))\n  if (\u003c9>)\n    win.A \u003c- win.A + 1\n  if (\u003c10>)\n    win.B \u003c- win.B + 1\n}\nif (\u003c11>)\n  print(\"승\")\nelse\n  print(\"패\")"
+      },
+      "blank": {
+        "template": "자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(\u003c8-1>, \u003c8-2>))\n  if (\u003c9>)\n    win.A \u003c- win.A + 1\n  if ({{blank}})\n    win.B \u003c- win.B + 1\n}\nif (\u003c11>)\n  print(\"승\")\nelse\n  print(\"패\")",
+        "answers": [
+          [
+            "ball.B=='성공'",
+            "ball.B==\"성공\"",
+            "ball.B == '성공'",
+            "ball.B == \"성공\"",
+            "ball.B=='성공"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "강의의 동전 예제는 관심 결과가 나오면 카운터를 1만큼 올린다. 여기서 증가하는 카운터는 win.B이므로 B의 시행 결과를 검사하는 ball.B == '성공'이 조건이다.",
+      "source": "11장 「시뮬레이션」 슬라이드 7, 8"
+    },
+    {
+      "id": "dm-11-02",
+      "origin": {
+        "chapter": 11,
+        "page": 2,
+        "number": 2
+      },
+      "choice": {
+        "prompt": "\u003c7>에 적절한 것은?",
+        "options": [
+          "runif",
+          "str",
+          "sample",
+          "summary"
+        ],
+        "answer": 2,
+        "context": "자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(\u003c8-1>, \u003c8-2>))\n  if (\u003c9>)\n    win.A \u003c- win.A + 1\n  if (\u003c10>)\n    win.B \u003c- win.B + 1\n}\nif (\u003c11>)\n  print(\"승\")\nelse\n  print(\"패\")"
+      },
+      "blank": {
+        "template": "두 선수의 자유투에 같은 함수를 사용하시오.\n\n자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- {{blank}}(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(\u003c8-1>, \u003c8-2>))\n  if (\u003c9>)\n    win.A \u003c- win.A + 1\n  if (\u003c10>)\n    win.B \u003c- win.B + 1\n}\nif (\u003c11>)\n  print(\"승\")\nelse\n  print(\"패\")",
+        "answers": [
+          [
+            "sample"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "sample()은 주어진 후보 중에서 값을 뽑는다. 이 코드에서는 c('성공', '실패')에서 한 결과를 뽑고, prob에 각 결과의 확률을 같은 순서로 전달한다.",
+      "source": "11장 「시뮬레이션」 슬라이드 4, 5, 8"
+    },
+    {
+      "id": "dm-11-03",
+      "origin": {
+        "chapter": 11,
+        "page": 2,
+        "number": 3
+      },
+      "choice": {
+        "prompt": "\u003c2> 에 적절한 것은?",
+        "options": [
+          "F",
+          "INFINITE",
+          "NULL",
+          "T"
+        ],
+        "answer": 3,
+        "context": "3개의 주사위를 동시에 던져 나온 눈의 합을 출력하시오.\n\ndice \u003c- \u003c1>(1:6, 3, replace=\u003c2>)\nsum(\u003c3>)"
+      },
+      "blank": {
+        "template": "3개의 주사위를 동시에 던져 나온 눈의 합을 출력하시오.\n\ndice \u003c- \u003c1>(1:6, 3, replace={{blank}})\nsum(\u003c3>)",
+        "answers": [
+          [
+            "T",
+            "TRUE"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "서로 다른 주사위라도 같은 눈이 나올 수 있으므로 후보 1:6에서 중복을 허용해 세 번 뽑아야 한다. sample()의 replace=T가 이 복원 추출을 지정한다.",
+      "source": "11장 「시뮬레이션」 슬라이드 5"
+    },
+    {
+      "id": "dm-11-04",
+      "origin": {
+        "chapter": 11,
+        "page": 3,
+        "number": 4
+      },
+      "choice": {
+        "prompt": "\u003c1> 에 적절한 것은?",
+        "options": [
+          "summary",
+          "runif",
+          "str",
+          "sample"
+        ],
+        "answer": 3,
+        "context": "3개의 주사위를 동시에 던져 나온 눈의 합을 출력하시오.\n\ndice \u003c- \u003c1>(1:6, 3, replace=\u003c2>)\nsum(\u003c3>)"
+      },
+      "blank": {
+        "template": "3개의 주사위를 동시에 던져 나온 눈의 합을 출력하시오.\n\ndice \u003c- {{blank}}(1:6, 3, replace=\u003c2>)\nsum(\u003c3>)",
+        "answers": [
+          [
+            "sample"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "sample()은 주사위 눈의 후보인 1:6에서 지정한 개수의 값을 추출한다. 여기서는 세 개의 눈을 뽑아 dice에 담고, 다음 줄에서 합한다.",
+      "source": "11장 「시뮬레이션」 슬라이드 4, 5"
+    },
+    {
+      "id": "dm-11-05",
+      "origin": {
+        "chapter": 11,
+        "page": 3,
+        "number": 5
+      },
+      "choice": {
+        "prompt": "\u003c6>에 적절한 것은?",
+        "options": [
+          "win.A \u003c- win.A + 1",
+          "win.A \u003c- win.A - 2",
+          "win.A \u003c- win.A - 1",
+          "win.A \u003c- win.A + 2"
+        ],
+        "answer": 0,
+        "context": "A와 B가 주사위를 각각 던져 눈의 수가 큰 쪽이 이기는 게임을 10회 반복한다. A가 이긴 횟수를 출력하는 코드를 완성하시오.\n\nwin.A \u003c- 0.\nfor (i in 1:10) {\n  dice \u003c- \u003c4>(1:6, 2, replace=\u003c5>)\n  if (dice[1] > dice[2])\n    \u003c6>\n}\nprint(win.A)"
+      },
+      "blank": {
+        "template": "A와 B가 주사위를 각각 던져 눈의 수가 큰 쪽이 이기는 게임을 10회 반복한다. A가 이긴 횟수를 출력하는 코드를 완성하시오.\n\nwin.A \u003c- 0.\nfor (i in 1:10) {\n  dice \u003c- \u003c4>(1:6, 2, replace=\u003c5>)\n  if (dice[1] > dice[2])\n    {{blank}}\n}\nprint(win.A)",
+        "answers": [
+          [
+            "win.A \u003c- win.A + 1",
+            "win.A\u003c-win.A+1",
+            "win.A \u003c- win.A+1"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "조건 dice[1] > dice[2]가 참이면 이번 시행에서 A가 1회 이긴 것이다. 강의의 조건부 카운터 예제처럼 win.A \u003c- win.A + 1로 그 한 번을 더한다.",
+      "source": "11장 「시뮬레이션」 슬라이드 7, 8"
+    },
+    {
+      "id": "dm-11-06",
+      "origin": {
+        "chapter": 11,
+        "page": 4,
+        "number": 6
+      },
+      "choice": {
+        "prompt": "\u003c3> 에 적절한 것은?",
+        "options": [
+          "scaled:scale",
+          "scaled",
+          "scale",
+          "scaled:center"
+        ],
+        "answer": 0,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"{{blank}}\")[1]\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "scaled:scale"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "학습 데이터 표준화 결과에서 scaled:scale 속성은 열별 표준편차를 담는다. 첫 번째 값 [1]을 읽으면 X열의 표준편차 X.std가 된다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 13, 14"
+    },
+    {
+      "id": "dm-11-07",
+      "origin": {
+        "chapter": 11,
+        "page": 5,
+        "number": 7
+      },
+      "choice": {
+        "prompt": "\u003c8-1>, \u003c8-2>에 적절한 것은?",
+        "options": [
+          "0.5, 0.5",
+          "0.3, 0.7",
+          "0.4, 0.6",
+          "0.2, 0.8"
+        ],
+        "answer": 0,
+        "context": "자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(\u003c8-1>, \u003c8-2>))\n  if (\u003c9>)\n    win.A \u003c- win.A + 1\n  if (\u003c10>)\n    win.B \u003c- win.B + 1\n}\nif (\u003c11>)\n  print(\"승\")\nelse\n  print(\"패\")"
+      },
+      "blank": {
+        "template": "자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c({{blank}}, {{blank}}))\n  if (\u003c9>)\n    win.A \u003c- win.A + 1\n  if (\u003c10>)\n    win.B \u003c- win.B + 1\n}\nif (\u003c11>)\n  print(\"승\")\nelse\n  print(\"패\")",
+        "answers": [
+          [
+            "0.5"
+          ],
+          [
+            "0.5"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "prob의 값은 후보 c('성공', '실패')의 순서에 대응한다. B의 성공 확률은 0.5이고 나머지 결과인 실패 확률도 1−0.5=0.5이다.",
+      "source": "11장 「시뮬레이션」 슬라이드 7, 8"
+    },
+    {
+      "id": "dm-11-08",
+      "origin": {
+        "chapter": 11,
+        "page": 6,
+        "number": 8
+      },
+      "choice": {
+        "prompt": "\u003c4>에 적절한 것은?",
+        "options": [
+          "summary",
+          "str",
+          "runif",
+          "sample"
+        ],
+        "answer": 3,
+        "context": "A와 B가 주사위를 각각 던져 눈의 수가 큰 쪽이 이기는 게임을 10회 반복한다. A가 이긴 횟수를 출력하는 코드를 완성하시오.\n\nwin.A \u003c- 0.\nfor (i in 1:10) {\n  dice \u003c- \u003c4>(1:6, 2, replace=\u003c5>)\n  if (dice[1] > dice[2])\n    \u003c6>\n}\nprint(win.A)"
+      },
+      "blank": {
+        "template": "A와 B가 주사위를 각각 던져 눈의 수가 큰 쪽이 이기는 게임을 10회 반복한다. A가 이긴 횟수를 출력하는 코드를 완성하시오.\n\nwin.A \u003c- 0.\nfor (i in 1:10) {\n  dice \u003c- {{blank}}(1:6, 2, replace=\u003c5>)\n  if (dice[1] > dice[2])\n    \u003c6>\n}\nprint(win.A)",
+        "answers": [
+          [
+            "sample"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "이 시행에는 A와 B의 주사위 눈이 하나씩 필요하다. 강의의 표본 추출 방식대로 sample(1:6, 2, ...)를 사용해 두 눈을 얻는다.",
+      "source": "11장 「시뮬레이션」 슬라이드 4, 5"
+    },
+    {
+      "id": "dm-11-09",
+      "origin": {
+        "chapter": 11,
+        "page": 7,
+        "number": 9
+      },
+      "choice": {
+        "prompt": "\u003c11>에 적절한 것은?",
+        "options": [
+          "win.B-win.A \u003c= 2",
+          "win.A-win.B >= 2",
+          "win.A-win.B \u003c= 2",
+          "win.B-win.A >= 2"
+        ],
+        "answer": 1,
+        "context": "자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(\u003c8-1>, \u003c8-2>))\n  if (\u003c9>)\n    win.A \u003c- win.A + 1\n  if (\u003c10>)\n    win.B \u003c- win.B + 1\n}\nif (\u003c11>)\n  print(\"승\")\nelse\n  print(\"패\")"
+      },
+      "blank": {
+        "template": "자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(\u003c8-1>, \u003c8-2>))\n  if (\u003c9>)\n    win.A \u003c- win.A + 1\n  if (\u003c10>)\n    win.B \u003c- win.B + 1\n}\nif ({{blank}})\n  print(\"승\")\nelse\n  print(\"패\")",
+        "answers": [
+          [
+            "win.A-win.B >= 2",
+            "win.A - win.B >= 2",
+            "win.A-win.B>=2"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "강의 예제처럼 성공할 때마다 센 횟수가 win.A와 win.B에 각각 누적된다. 문제의 승리 기준은 A가 최소 2회 더 성공하는 것이므로 win.A - win.B >= 2로 검사한다.",
+      "source": "11장 「시뮬레이션」 슬라이드 7, 8"
+    },
+    {
+      "id": "dm-11-10",
+      "origin": {
+        "chapter": 11,
+        "page": 8,
+        "number": 10
+      },
+      "choice": {
+        "prompt": "\u003c5>에 적절한 것은?",
+        "options": [
+          "F",
+          "T",
+          "INFINITE",
+          "NULL"
+        ],
+        "answer": 1,
+        "context": "A와 B가 주사위를 각각 던져 눈의 수가 큰 쪽이 이기는 게임을 10회 반복한다. A가 이긴 횟수를 출력하는 코드를 완성하시오.\n\nwin.A \u003c- 0.\nfor (i in 1:10) {\n  dice \u003c- \u003c4>(1:6, 2, replace=\u003c5>)\n  if (dice[1] > dice[2])\n    \u003c6>\n}\nprint(win.A)"
+      },
+      "blank": {
+        "template": "A와 B가 주사위를 각각 던져 눈의 수가 큰 쪽이 이기는 게임을 10회 반복한다. A가 이긴 횟수를 출력하는 코드를 완성하시오.\n\nwin.A \u003c- 0.\nfor (i in 1:10) {\n  dice \u003c- \u003c4>(1:6, 2, replace={{blank}})\n  if (dice[1] > dice[2])\n    \u003c6>\n}\nprint(win.A)",
+        "answers": [
+          [
+            "T",
+            "TRUE"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "두 주사위에서 같은 눈이 나오는 경우도 가능하다. sample()에서 replace=T로 지정하면 첫 번째 눈과 같은 숫자도 두 번째 추출의 후보에 남는다.",
+      "source": "11장 「시뮬레이션」 슬라이드 5"
+    },
+    {
+      "id": "dm-11-11",
+      "origin": {
+        "chapter": 11,
+        "page": 9,
+        "number": 11
+      },
+      "choice": {
+        "prompt": "\u003c9>에 적절한 것은?",
+        "options": [
+          "ball.B=='실패'",
+          "ball.A=='성공'",
+          "ball.B=='성공'",
+          "ball.A=='실패'"
+        ],
+        "answer": 1,
+        "context": "자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(\u003c8-1>, \u003c8-2>))\n  if (\u003c9>)\n    win.A \u003c- win.A + 1\n  if (\u003c10>)\n    win.B \u003c- win.B + 1\n}\nif (\u003c11>)\n  print(\"승\")\nelse\n  print(\"패\")"
+      },
+      "blank": {
+        "template": "자유투 게임에서 A와 B가 농구공을 던질 때 성공 확률은 각각 70%, 50%이다. 10회의 자유투에서 A가 B보다 2회 이상 더 성공하면 이긴다. A의 승패를 출력하시오.\n\nwin.A \u003c- 0.\nwin.B \u003c- 0.\nfor (I in 1:10) {\n  ball.A \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(0.7, 0.3))\n  ball.B \u003c- \u003c7>(c('성공', '실패'), 1, prob=c(\u003c8-1>, \u003c8-2>))\n  if ({{blank}})\n    win.A \u003c- win.A + 1\n  if (\u003c10>)\n    win.B \u003c- win.B + 1\n}\nif (\u003c11>)\n  print(\"승\")\nelse\n  print(\"패\")",
+        "answers": [
+          [
+            "ball.A=='성공'",
+            "ball.A==\"성공\"",
+            "ball.A == '성공'",
+            "ball.A == \"성공\""
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "강의의 동전 예제는 관심 결과가 나왔을 때만 그 결과의 카운터를 올린다. 여기서 win.A가 올라가야 하는 때는 A가 성공했을 때이므로 조건은 ball.A == '성공'이다.",
+      "source": "11장 「시뮬레이션」 슬라이드 7, 8"
+    },
+    {
+      "id": "dm-13-01",
+      "origin": {
+        "chapter": 13,
+        "page": 1,
+        "number": 1
+      },
+      "choice": {
+        "prompt": "\u003c2> 에 적절한 것은?",
+        "options": [
+          "scaled:scale",
+          "scaled",
+          "scaled:center",
+          "scale"
+        ],
+        "answer": 2,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"{{blank}}\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "scaled:center"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "scale()이 표준화에 사용한 열별 평균은 scaled:center 속성에 저장된다. attr()로 이 속성을 읽고 [1]을 선택하면 첫 번째 열 X의 평균을 얻는다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 13, 14"
+    },
+    {
+      "id": "dm-13-02",
+      "origin": {
+        "chapter": 13,
+        "page": 2,
+        "number": 2
+      },
+      "choice": {
+        "prompt": "\u003c10>에 적절한 것은?",
+        "options": [
+          "F",
+          "T"
+        ],
+        "answer": 1,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output={{blank}})\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "T",
+            "TRUE"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "linear.output=T는 출력층에 선형 활성화 함수를 사용하도록 지정한다. 강의의 수치 예측 회귀 예제에도 같은 설정이 쓰인다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 9, 15"
+    },
+    {
+      "id": "dm-13-03",
+      "origin": {
+        "chapter": 13,
+        "page": 3,
+        "number": 3
+      },
+      "choice": {
+        "prompt": "\u003c7>에 적절한 것은?",
+        "options": [
+          "Y.avg",
+          "Y.std",
+          "X.std",
+          "X.avg"
+        ],
+        "answer": 2,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale={{blank}})\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "X.std"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "scale()의 scale 인수는 평균을 뺀 뒤 나눌 값을 지정한다. 테스트 입력 X에는 학습용 X열에서 구한 표준편차 X.std를 재사용한다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 14"
+    },
+    {
+      "id": "dm-13-04",
+      "origin": {
+        "chapter": 13,
+        "page": 4,
+        "number": 4
+      },
+      "choice": {
+        "prompt": "\u003c1> 에 적절한 것은?",
+        "options": [
+          "scale",
+          "scaled",
+          "scaled:scale",
+          "scaled:center"
+        ],
+        "answer": 0,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- {{blank}}(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "scale"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "강의의 women.scaled \u003c- scale(women)처럼 scale()을 데이터에 적용하면 열마다 평균을 빼고 표준편차로 나눈다. 이 문제의 학습 데이터에는 scale(train)을 적용한다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 13"
+    },
+    {
+      "id": "dm-13-05",
+      "origin": {
+        "chapter": 13,
+        "page": 5,
+        "number": 5
+      },
+      "choice": {
+        "prompt": "\u003c8>에 적절한 것은?",
+        "options": [
+          "train",
+          "train.scaled",
+          "test",
+          "test.scaled"
+        ],
+        "answer": 1,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data={{blank}}, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "train.scaled"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "neuralnet()의 data 인수에는 모형을 학습시킬 데이터를 전달한다. 앞에서 학습 데이터를 표준화해 train.scaled에 저장했으므로 data=train.scaled를 사용한다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 13, 15"
+    },
+    {
+      "id": "dm-13-06",
+      "origin": {
+        "chapter": 13,
+        "page": 6,
+        "number": 6
+      },
+      "choice": {
+        "prompt": "\u003c4>에 적절한 것은?",
+        "options": [
+          "scale",
+          "scaled:scale",
+          "scaled:center",
+          "scaled"
+        ],
+        "answer": 2,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"{{blank}}\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "scaled:center"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "scaled:center는 표준화에 쓴 평균을 보관한다. Y는 두 번째 열이므로 attr(..., which=\"scaled:center\")[2]가 Y.avg가 된다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 14"
+    },
+    {
+      "id": "dm-13-07",
+      "origin": {
+        "chapter": 13,
+        "page": 7,
+        "number": 7
+      },
+      "choice": {
+        "prompt": "\u003c11>에 적절한 것은?",
+        "options": [
+          "nnet",
+          "ggplot",
+          "plot",
+          "keras"
+        ],
+        "answer": 2,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n{{blank}}(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "plot"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "학습이 끝난 neuralnet 모형을 그래프로 보려면 plot()에 모형 객체를 전달한다. 강의 코드에서 plot(model)이 모형 구조를 출력하는 줄이다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 15"
+    },
+    {
+      "id": "dm-13-08",
+      "origin": {
+        "chapter": 13,
+        "page": 8,
+        "number": 8
+      },
+      "choice": {
+        "prompt": "\u003c6>에 적절한 것은?",
+        "options": [
+          "Y.avg",
+          "Y.std",
+          "X.avg",
+          "X.std"
+        ],
+        "answer": 2,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center={{blank}}, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "X.avg"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "scale()의 center 인수는 표준화할 때 뺄 값을 정한다. 테스트 입력 X에는 학습용 X열의 평균 X.avg를 넣어 학습 때와 같은 기준으로 변환한다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 14"
+    },
+    {
+      "id": "dm-13-09",
+      "origin": {
+        "chapter": 13,
+        "page": 9,
+        "number": 9
+      },
+      "choice": {
+        "prompt": "\u003c3> 에 적절한 것은?",
+        "options": [
+          "scaled:scale",
+          "scaled:center",
+          "scaled",
+          "scale"
+        ],
+        "answer": 0,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"{{blank}}\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "scaled:scale"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "표준화에 사용된 표준편차는 scaled:scale 속성에 있다. 첫 번째 열 X의 표준편차가 필요하므로 그 속성에서 [1]을 꺼낸다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 13, 14"
+    },
+    {
+      "id": "dm-13-10",
+      "origin": {
+        "chapter": 13,
+        "page": 10,
+        "number": 10
+      },
+      "choice": {
+        "prompt": "\u003c5>에 적절한 것은?",
+        "options": [
+          "scaled:center",
+          "scale",
+          "scaled",
+          "scaled:scale"
+        ],
+        "answer": 3,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"{{blank}}\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "scaled:scale"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "scaled:scale에 열 순서대로 표준편차가 저장된다. 두 번째 열 Y의 값은 attr(..., which=\"scaled:scale\")[2]로 읽는다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 14"
+    },
+    {
+      "id": "dm-13-11",
+      "origin": {
+        "chapter": 13,
+        "page": 11,
+        "number": 11
+      },
+      "choice": {
+        "prompt": "\u003c9>에 적절한 것은?",
+        "options": [
+          "0",
+          "2",
+          "1",
+          "3"
+        ],
+        "answer": 1,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden={{blank}}, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "2"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "neuralnet()의 hidden 인수는 은닉층마다 노드 수를 지정한다. 문제는 은닉층 하나에 노드 두 개를 요구하므로 hidden=2이다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 6, 15"
+    },
+    {
+      "id": "dm-13-12",
+      "origin": {
+        "chapter": 13,
+        "page": 12,
+        "number": 12
+      },
+      "choice": {
+        "prompt": "\u003c12>에 적절한 것은?",
+        "options": [
+          "compute",
+          "calculate",
+          "evaluate",
+          "enumerate"
+        ],
+        "answer": 0,
+        "context": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- \u003c12>(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y"
+      },
+      "blank": {
+        "template": "X, Y열로 구성되는 데이터 세트를 인공신경망 회귀분석을 위해 학습 데이터(train)와 테스트 데이터(test)로 분리하였다.\n\n1. 학습 데이터(train)와 테스트 데이터(test)를 각각 표준화하시오.\nlibrary(neuralnet)\ntrain.scaled \u003c- \u003c1>(train)\nX.avg \u003c- attr(x=train.scaled, which=\"\u003c2>\")[1]\nX.std \u003c- attr(x=train.scaled, which=\"\u003c3>\")[1]\nY.avg \u003c- attr(x=train.scaled, which=\"\u003c4>\")[2]\nY.std \u003c- attr(x=train.scaled, which=\"\u003c5>\")[2]\ntest.scaled \u003c- scale(test, center=\u003c6>, scale=\u003c7>)\n\n2. X를 입력, Y를 출력으로 두고, 은닉층 1개에 노드 2개를 배치하여 학습 후 모형을 출력하시오.\nmodel \u003c- neuralnet(Y~X, data=\u003c8>, hidden=\u003c9>, linear.output=\u003c10>)\n\u003c11>(model)\n\n3. 테스트 데이터에 대해 예측한 값을 출력하시오.\npredicted \u003c- {{blank}}(model, test.scaled)\npredicted.Y \u003c- \u003c13>\npredicted.Y",
+        "answers": [
+          [
+            "compute"
+          ]
+        ],
+        "caseSensitive": true
+      },
+      "explanation": "강의에서는 학습이 끝난 모형과 표준화한 테스트 데이터를 compute()에 전달한다. 예측값은 반환된 객체의 net.result에서 꺼낼 수 있다.",
+      "source": "13장 「인공신경망과 딥러닝의 이해」 슬라이드 18, 19"
+    }
+  ],
+  "seong-sesil": [
+    {
+      "id": "ss-01",
+      "origin": {
+        "week": 10,
+        "page": 3,
+        "number": 1
+      },
+      "blank": {
+        "prompt": "디모데후서 2:22",
+        "template": "너는 또한 {{blank}}을 피하고 주를 {{blank}}으로 부르는 자들과 함께 {{blank}}와 {{blank}}과 {{blank}}과 {{blank}}을 따르라",
+        "answers": [
+          [
+            "청년의 정욕",
+            "청년의정욕"
+          ],
+          [
+            "깨끗한 마음",
+            "깨끗한마음"
+          ],
+          [
+            "의"
+          ],
+          [
+            "믿음"
+          ],
+          [
+            "사랑"
+          ],
+          [
+            "화평"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "디모데후서 2:22",
+        "answer": "너는 또한 청년의 정욕을 피하고 주를 깨끗한 마음으로 부르는 자들과 함께 의와 믿음과 사랑과 화평을 따르라"
+      },
+      "explanation": "정욕을 피하고, 주를 부르는 자들과 함께, 의·믿음·사랑·화평을 따르는 순서예요.",
+      "source": "디모데후서 2:22 · 10주차 PDF 3쪽"
+    },
+    {
+      "id": "ss-02",
+      "origin": {
+        "week": 11,
+        "page": 3,
+        "number": 2
+      },
+      "blank": {
+        "prompt": "마태복음 19:6",
+        "template": "그런즉 이제 둘이 아니요 {{blank}}이니 그러므로 {{blank}}이 {{blank}} 것을 사람이 {{blank}} 못할지니라",
+        "answers": [
+          [
+            "한 몸",
+            "한몸"
+          ],
+          [
+            "하나님"
+          ],
+          [
+            "짝지어 주신",
+            "짝지어주신"
+          ],
+          [
+            "나누지"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "마태복음 19:6",
+        "answer": "그런즉 이제 둘이 아니요 한 몸이니 그러므로 하나님이 짝지어 주신 것을 사람이 나누지 못할지니라"
+      },
+      "explanation": "“둘이 아니요 한 몸이니”에 이어 누가 짝지어 주셨는지, 사람이 무엇을 하지 못하는지가 나와요.",
+      "source": "마태복음 19:6 · 11주차 PDF 3쪽"
+    },
+    {
+      "id": "ss-03",
+      "origin": {
+        "week": 12,
+        "page": 3,
+        "number": 3
+      },
+      "blank": {
+        "prompt": "요한복음 11:25–26",
+        "template": "예수께서 이르시되 나는 {{blank}}이요 {{blank}}이니 나를 믿는 자는 {{blank}} 무릇 살아서 나를 믿는 자는 {{blank}} {{blank}} 이것을 네가 믿느냐",
+        "answers": [
+          [
+            "부활"
+          ],
+          [
+            "생명"
+          ],
+          [
+            "죽어도 살겠고",
+            "죽어도살겠고"
+          ],
+          [
+            "영원히"
+          ],
+          [
+            "죽지 아니하리니",
+            "죽지아니하리니"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "요한복음 11:25–26",
+        "answer": "예수께서 이르시되 나는 부활이요 생명이니 나를 믿는 자는 죽어도 살겠고 무릇 살아서 나를 믿는 자는 영원히 죽지 아니하리니 이것을 네가 믿느냐"
+      },
+      "explanation": "“부활이요 생명이니”에 이어 믿는 자에 관한 두 문장이 나오고, “이것을 네가 믿느냐”로 끝나요.",
+      "source": "요한복음 11:25–26 · 12주차 PDF 3쪽"
+    },
+    {
+      "id": "ss-04",
+      "origin": {
+        "week": 12,
+        "page": 3,
+        "number": 4
+      },
+      "blank": {
+        "prompt": "로마서 5:12",
+        "template": "그러므로 {{blank}}으로 말미암아 {{blank}}가 세상에 들어오고 죄로 말미암아 {{blank}}이 들어왔나니 이와 같이 {{blank}}이 죄를 지었으므로 사망이 모든 사람에게 {{blank}}",
+        "answers": [
+          [
+            "한 사람",
+            "한사람"
+          ],
+          [
+            "죄"
+          ],
+          [
+            "사망"
+          ],
+          [
+            "모든 사람",
+            "모든사람"
+          ],
+          [
+            "이르렀느니라"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "로마서 5:12",
+        "answer": "그러므로 한 사람으로 말미암아 죄가 세상에 들어오고 죄로 말미암아 사망이 들어왔나니 이와 같이 모든 사람이 죄를 지었으므로 사망이 모든 사람에게 이르렀느니라"
+      },
+      "explanation": "한 사람으로 말미암아 죄가 들어오고, 죄로 말미암아 사망이 들어오며, 사망이 모든 사람에게 이르는 순서예요.",
+      "source": "로마서 5:12 · 12주차 PDF 3쪽"
+    },
+    {
+      "id": "ss-05",
+      "origin": {
+        "week": 14,
+        "page": 3,
+        "number": 5
+      },
+      "blank": {
+        "prompt": "고린도전서 10:31",
+        "template": "그런즉 너희가 {{blank}} {{blank}} {{blank}} 다 {{blank}}을 위하여 하라",
+        "answers": [
+          [
+            "먹든지"
+          ],
+          [
+            "마시든지"
+          ],
+          [
+            "무엇을 하든지",
+            "무엇을하든지"
+          ],
+          [
+            "하나님의 영광",
+            "하나님의영광"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "고린도전서 10:31",
+        "answer": "그런즉 너희가 먹든지 마시든지 무엇을 하든지 다 하나님의 영광을 위하여 하라"
+      },
+      "explanation": "“먹든지 마시든지 무엇을 하든지”를 한 묶음으로, “다 하나님의 영광을 위하여 하라”를 한 묶음으로 외워 보세요.",
+      "source": "고린도전서 10:31 · 14주차 PDF 3쪽"
+    },
+    {
+      "id": "ss-06",
+      "origin": {
+        "week": 14,
+        "page": 3,
+        "number": 6
+      },
+      "blank": {
+        "prompt": "빌립보서 4:13",
+        "template": "내게 {{blank}} 주시는 자 안에서 내가 {{blank}}을 할 수 있느니라",
+        "answers": [
+          [
+            "능력"
+          ],
+          [
+            "모든 것",
+            "모든것"
+          ]
+        ]
+      },
+      "definition": {
+        "prompt": "빌립보서 4:13",
+        "answer": "내게 능력 주시는 자 안에서 내가 모든 것을 할 수 있느니라"
+      },
+      "explanation": "“내게 능력 주시는 자 안에서”에 이어 “내가 모든 것을 할 수 있느니라”가 나와요.",
+      "source": "빌립보서 4:13 · 14주차 PDF 3쪽"
+    }
+  ]
+}
+  </script>
+  <script id="quiz-engine">
+    function shuffle(values, random) {
+      const shuffled = [...values];
+      for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const next = Math.floor(random() * (index + 1));
+        [shuffled[index], shuffled[next]] = [shuffled[next], shuffled[index]];
+      }
+      return shuffled;
+    }
+
+    function makeSession(bank, settings, random = Math.random) {
+      const eligible = bank.filter(question => settings.mode === 'mixed' || question[settings.mode]);
+      const ordered = settings.shuffleQuestions ? shuffle(eligible, random) : eligible;
+      let mixedIndex = 0;
+      const items = ordered.map(question => {
+        let type = settings.mode;
+        if (type === 'mixed') {
+          const formats = ['choice', 'blank', 'definition'].filter(format => question[format]);
+          type = formats[mixedIndex % formats.length];
+          if (formats.length > 1) mixedIndex += 1;
+        }
+        if (type !== 'choice') return { question, type };
+        const options = question.choice.options.map((label, value) => ({ label, value }));
+        return { question, type, options: settings.shuffleChoices ? shuffle(options, random) : options };
+      });
+      return { items, settings: { ...settings }, position: 0, answers: new Map(), checked: new Set(), finished: false };
+    }
+
+    function canGrade(item, answer) {
+      if (item.type === 'choice') return item.options.some(option => option.value === answer);
+      if (item.type === 'definition') return typeof answer === 'string' && Boolean(answer.trim());
+      return Array.isArray(answer) && item.question.blank.answers.every((_, index) => Boolean(answer[index]?.trim()));
+    }
+
+    function gradeAnswer(item, answer) {
+      if (!canGrade(item, answer)) return 'unanswered';
+      if (item.type === 'choice') return answer === item.question.choice.answer ? 'correct' : 'incorrect';
+      if (item.type === 'definition') {
+        const normalize = value => value.normalize('NFKC').replace(/[\s\p{P}]/gu, '').toLowerCase();
+        return normalize(answer) === normalize(item.question.definition.answer) ? 'correct' : 'incorrect';
+      }
+      const { answers, caseSensitive } = item.question.blank;
+      const normalize = value => caseSensitive
+        ? value.normalize('NFC').trim()
+        : value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase();
+      const correct = answers.every((accepted, index) => accepted.some(value => normalize(value) === normalize(answer[index])));
+      return correct ? 'correct' : 'incorrect';
+    }
+  </script>
+  <script id="quiz-app">
+    const courses = [
+      { id: 'ai-web', name: 'AI웹개발II', icon: '<path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/>' },
+      { id: 'data-mining', name: '데이터마이닝과통계', icon: '<path d="M4 4v16h16M9 16v-4m5 4V8m5 8V5"/>' },
+      { id: 'seong-sesil', name: '성세실II', verseRecital: true, defaultMode: 'blank', icon: '<path d="M12 6c-2.5-1.5-5.6-1.6-9-1v14c3.4-.6 6.5-.5 9 1 2.5-1.5 5.6-1.6 9-1V5c-3.4-.6-6.5-.5-9 1v14M6.5 9.5h2m-2 4h2m7-4h2m-2 4h2"/>' }
+    ];
+    const banks = JSON.parse(document.querySelector('#question-bank').textContent);
+    const configurations = new Map(courses.map(course => [course.id, {
+      mode: course.defaultMode ?? (banks[course.id].some(question => question.definition) ? 'definition' : 'choice'),
+      shuffleQuestions: false, shuffleChoices: false, timing: 'later', explanations: true
+    }]));
+    const sessions = new Map();
+    const app = document.querySelector('#app');
+    const links = document.querySelector('#links');
+    const dialog = document.querySelector('#dialog');
+    const typeNames = { choice: '객관식', blank: '빈칸 채우기', definition: '정의 통째로 쓰기' };
+    const statusNames = { correct: '정답', incorrect: '오답', unanswered: '미응답' };
+    let currentCourse;
+
+    function typeName(course, type) {
+      return type === 'definition' && course.verseRecital ? '전체 암송' : typeNames[type];
+    }
+
+    function escape(value) {
+      const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(value).replace(/[&<>"']/g, character => entities[character]);
+    }
+
+    function icon(course) {
+      return `<span class="subject-icon" data-course="${course.id}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${course.icon}</svg></span>`;
+    }
+
+    function heading(course, label) {
+      return `<div class="heading">${icon(course)}<div><h1 id="page-title" tabindex="-1">${course.name}</h1><p>${label}</p></div></div>`;
+    }
+
+    function home() {
+      return `<section class="hero" aria-labelledby="page-title">
+        <div class="hero-art" aria-hidden="true"><span></span><span></span><span class="sheet"></span></div>
+        <div><h1 id="page-title" tabindex="-1">기말고사 연습</h1><p>과목을 골라 원하는 방식으로 풀어보세요.</p></div>
+      </section>
+      <section class="subject-section" aria-labelledby="subject-title"><h2 id="subject-title">과목 선택</h2><div class="course-grid">
+        ${courses.map(course => `<a class="course-card" href="#${course.id}">${icon(course)}<h3>${course.name}</h3><p>${banks[course.id].length ? `${banks[course.id].length}문제` : '학습 자료 대기 중'}</p></a>`).join('')}
+      </div></section>`;
+    }
+
+    function segments(name, options, setting) {
+      return `<div class="segments">${options.map(([value, label]) => `<label class="segment"><input class="sr-only" type="radio" name="${name}" value="${value}"${value === setting ? ' checked' : ''}>${label}</label>`).join('')}</div>`;
+    }
+
+    function toggle(name, label, checked) {
+      return `<label class="switch">${label}<input class="sr-only" type="checkbox" name="${name}"${checked ? ' checked' : ''}><span class="knob" aria-hidden="true"></span></label>`;
+    }
+
+    function settingsPage(course) {
+      const settings = configurations.get(course.id);
+      const bank = banks[course.id];
+      const formats = Object.keys(typeNames)
+        .filter(type => bank.length ? bank.some(question => question[type]) : type !== 'definition')
+        .map(type => [type, typeName(course, type)]);
+      if (formats.length > 1) formats.push(['mixed', '혼합']);
+      const showChoiceShuffle = formats.some(([format]) => format === 'choice');
+      return `${heading(course, '풀이 설정')}<div class="cols">
+        <form id="settings" class="panel" aria-label="풀이 설정">
+          <div class="setting"><fieldset><legend>문제 형식</legend>${segments('mode', formats, settings.mode)}</fieldset></div>
+          <div class="setting"><fieldset><legend>출제 순서</legend>${toggle('shuffleQuestions', '문제 순서 섞기', settings.shuffleQuestions)}${showChoiceShuffle ? toggle('shuffleChoices', '선택지 순서 섞기', settings.shuffleChoices) : ''}</fieldset></div>
+          <div class="setting"><fieldset><legend>채점 방식</legend>${segments('timing', [['later', '제출 후 한 번에'], ['instant', '문제마다 바로']], settings.timing)}</fieldset></div>
+          <div class="setting">${toggle('explanations', '채점 후 해설 보기', settings.explanations)}</div>
+        </form>
+        <section class="panel summary-panel" aria-labelledby="ready-title"><h2 id="ready-title">퀴즈 시작</h2><p id="question-count" aria-live="polite"></p><button class="btn primary" id="start" type="submit" form="settings">풀기 시작</button></section>
+      </div>`;
+    }
+
+    function refreshCount(course) {
+      const { mode } = configurations.get(course.id);
+      const bank = banks[course.id];
+      const count = mode === 'mixed' ? bank.length : bank.filter(question => question[mode]).length;
+      app.querySelector('#question-count').textContent = count ? `${count}문제를 풀 수 있어요.`
+        : bank.length ? '이 형식의 문제가 없어요. 다른 형식을 선택해 주세요.' : '학습 자료가 들어오면 문제를 풀 수 있어요.';
+      app.querySelector('#start').disabled = count === 0;
+      const usesChoices = mode === 'choice' || mode === 'mixed';
+      const shuffleChoices = app.querySelector('[name="shuffleChoices"]');
+      if (shuffleChoices) shuffleChoices.disabled = !usesChoices || !bank.some(question => question.choice);
+    }
+
+    function questionFields(course, item, answer, graded, index) {
+      if (item.type === 'definition') {
+        const label = course.verseRecital ? '구절 전체' : '정의 전체';
+        const placeholder = course.verseRecital ? '기억나는 구절 전체를 적어 보세요.' : '학습지의 정의를 기억나는 대로 적어 보세요.';
+        const hint = course.verseRecital ? '띄어쓰기와 문장부호 차이는 채점 시 허용해요.' : '띄어쓰기, 문장부호, 영문 대소문자 차이는 채점에 반영되지 않아요.';
+        return `<h2 id="question-title" tabindex="-1">${escape(item.question.definition.prompt)}</h2>
+          <textarea class="definition-input" name="definition" rows="4" aria-label="${label}" aria-describedby="definition-hint" placeholder="${placeholder}" autocomplete="off" spellcheck="false"${graded ? ' disabled' : ''}>${escape(answer ?? '')}</textarea>
+          <p class="definition-hint" id="definition-hint">${hint}</p>`;
+      }
+      if (item.type === 'blank') {
+        const { blank } = item.question;
+        const fields = blank.template.split('{{blank}}').map((part, fieldIndex) => {
+          const input = fieldIndex === 0 ? '' : `<input class="blank" type="text" name="blank" aria-label="빈칸 ${fieldIndex}" value="${escape(answer?.[fieldIndex - 1] ?? '')}" autocomplete="off" spellcheck="false"${graded ? ' disabled' : ''}>`;
+          return input + escape(part);
+        }).join('');
+        const contextClass = item.question.choice?.context ? ' question-context' : '';
+        const verseClass = course.verseRecital ? ' verse-text' : '';
+        return `<h2 id="question-title" tabindex="-1">${escape(blank.prompt ?? '빈칸을 채워 주세요')}</h2><p class="question-text${contextClass}${verseClass}" style="margin-top:.75rem">${fields}</p>`;
+      }
+      const { choice } = item.question;
+      return `<h2 class="question-text" id="question-title" tabindex="-1">${escape(choice.prompt)}</h2>${questionContext(choice.context)}<fieldset class="choices" aria-labelledby="question-title">
+        ${item.options.map((option, optionIndex) => {
+          const status = graded && (option.value === choice.answer ? 'correct' : option.value === answer ? 'incorrect' : '');
+          return `<label class="choice"${status ? ` data-grade="${status}"` : ''}><input class="sr-only" type="radio" name="answer-${index}" value="${option.value}"${option.value === answer ? ' checked' : ''}${graded ? ' disabled' : ''}><span class="option-index" aria-hidden="true">${optionIndex + 1}</span><span>${escape(option.label)}</span></label>`;
+        }).join('')}
+      </fieldset>`;
+    }
+
+    function questionContext(context) {
+      return context ? `<pre class="question-text question-context">${escape(context)}</pre>` : '';
+    }
+
+    function feedback(course, item, answer, showExplanation, forReview = false) {
+      const { question } = item;
+      const grade = gradeAnswer(item, answer);
+      let correct;
+      let selected;
+      if (item.type === 'choice') {
+        correct = question.choice.options[question.choice.answer];
+        selected = question.choice.options[answer];
+      } else if (item.type === 'definition') {
+        correct = question.definition.answer;
+        selected = answer;
+      } else {
+        correct = question.blank.answers.map(accepted => accepted[0]).join(' / ');
+        selected = answer?.some(value => value.trim()) ? answer.map(value => value.trim() || '—').join(' / ') : '';
+      }
+      const fullVerse = course.verseRecital && item.type === 'blank' ? question.definition?.answer : '';
+      return `<div class="feedback" data-grade="${grade}"${forReview ? '' : ' id="feedback" tabindex="-1"'}>
+        ${forReview ? `<p class="answer-text"><b>내 답</b> ${escape(selected?.trim() || '—')}</p>` : `<p class="status">${statusNames[grade]}</p>`}
+        <p class="answer-text"><b>정답</b> ${escape(correct)}</p>
+        ${fullVerse ? `<p class="answer-text"><b>구절 전체</b> ${escape(fullVerse)}</p>` : ''}
+        ${showExplanation && question.explanation && question.source ? `<p class="answer-text">${escape(question.explanation)}</p><p class="source">출처 · ${escape(question.source)}</p>` : ''}
+      </div>`;
+    }
+
+    function quizPage(course, run) {
+      const { position, items, answers, checked, settings } = run;
+      const item = items[position];
+      const { origin } = item.question;
+      const chapter = origin?.chapter ? `${escape(origin.chapter)}장 ` : '';
+      const answer = answers.get(position);
+      const graded = checked.has(position);
+      const completed = items.filter((entry, index) => canGrade(entry, answers.get(index))).length;
+      const instant = settings.timing === 'instant';
+      return `${heading(course, instant ? '문제마다 바로 채점' : '제출 후 한 번에 채점')}<div class="cols">
+        <section class="panel" aria-labelledby="question-title">
+          <div class="progress-line"><span id="progress-label">답변 ${completed} / ${items.length}</span><progress value="${completed}" max="${items.length}" aria-labelledby="progress-label"></progress></div>
+          <p class="question-type">${position + 1}번 문제 · ${typeName(course, item.type)}${origin ? ` · ${chapter}원본 ${escape(origin.number)}번` : ''}</p>
+          <form id="answer-form">${questionFields(course, item, answer, graded, position)}
+            ${graded ? feedback(course, item, answer, settings.explanations) : ''}
+          </form>
+          <div class="actions">
+            <button type="button" class="btn secondary" data-action="move" data-index="${position - 1}"${position === 0 ? ' disabled' : ''}>이전</button>
+            <button type="button" class="btn secondary" data-action="move" data-index="${position + 1}"${position === items.length - 1 ? ' disabled' : ''}>다음</button>
+            ${instant && !graded ? `<button class="btn primary end" id="check-answer" type="submit" form="answer-form"${canGrade(item, answer) ? '' : ' disabled'}>정답 확인</button>` : ''}
+          </div>
+        </section>
+        <aside class="panel"><h2>문제 이동</h2><div class="nav-grid">${items.map((entry, index) => {
+          const filled = canGrade(entry, answers.get(index));
+          return `<button type="button" data-action="move" data-index="${index}" data-filled="${filled}"${position === index ? ' aria-current="step"' : ''} aria-label="${index + 1}번 문제${checked.has(index) ? ', 채점 완료' : filled ? ', 답변함' : ''}">${index + 1}</button>`;
+        }).join('')}</div><div class="rail-actions">
+          <button type="button" class="btn primary" data-action="finish">${instant ? '마치고 결과 보기' : '제출하고 채점'}</button>
+          <button type="button" class="btn secondary" data-action="reset">풀이 설정</button>
+        </div></aside>
+      </div>`;
+    }
+
+    function resultPage(course, run) {
+      const counts = { correct: 0, incorrect: 0, unanswered: 0 };
+      const review = run.items.map((item, index) => {
+        const answer = run.answers.get(index);
+        const grade = gradeAnswer(item, answer);
+        counts[grade] += 1;
+        const { question, type } = item;
+        const format = question[type];
+        const prompt = type === 'blank' ? [format.prompt, format.template.replaceAll('{{blank}}', '[빈칸]')].filter(Boolean).join('\n') : format.prompt;
+        const context = type === 'choice' ? questionContext(question.choice.context) : '';
+        return `<details class="review"><summary>${index + 1}번 · ${statusNames[grade]}</summary><p class="review-prompt question-text">${escape(prompt)}</p>${context}${feedback(course, item, answer, run.settings.explanations, true)}</details>`;
+      }).join('');
+      return `${heading(course, '채점 결과')}<section class="panel" aria-labelledby="result-title">
+        <h2 id="result-title">${run.items.length}문제 중 ${counts.correct}문제 정답</h2><div class="stats">
+        ${Object.entries(counts).map(([grade, count]) => `<div class="stat">${statusNames[grade]}<strong>${count}</strong></div>`).join('')}</div>
+        <h2>문제별 결과</h2>${review}
+        <div class="actions"><button type="button" class="btn primary" data-action="restart">다시 풀기</button><button type="button" class="btn secondary" data-action="reset">풀이 설정</button><a class="btn secondary" href="#home">과목 선택</a></div>
+      </section>`;
+    }
+
+    function render(focus = '#page-title') {
+      currentCourse = courses.find(course => `#${course.id}` === location.hash);
+      const run = currentCourse && sessions.get(currentCourse.id);
+      links.innerHTML = courses.map(course => `<a href="#${course.id}"${currentCourse === course ? ' aria-current="page"' : ''}>${course.name}</a>`).join('');
+      document.title = currentCourse ? `${currentCourse.name} · 기말 퀴즈` : '기말 퀴즈';
+      app.innerHTML = !currentCourse ? home() : !run ? settingsPage(currentCourse) : run.finished ? resultPage(currentCourse, run) : quizPage(currentCourse, run);
+      if (currentCourse && !run) refreshCount(currentCourse);
+      if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
+    }
+
+    function updateAnswer(run, form) {
+      const { position } = run;
+      if (run.checked.has(position)) return;
+      const item = run.items[position];
+      const data = new FormData(form);
+      let answer;
+      if (item.type === 'blank') {
+        answer = data.getAll('blank');
+      } else if (item.type === 'definition') {
+        answer = data.get('definition');
+      } else {
+        const choice = data.get(`answer-${position}`);
+        answer = choice === null ? undefined : Number(choice);
+      }
+      run.answers.set(position, answer);
+      const filled = canGrade(item, answer);
+      const check = app.querySelector('#check-answer');
+      if (check) check.disabled = !filled;
+      const completed = run.items.filter((entry, index) => canGrade(entry, run.answers.get(index))).length;
+      app.querySelector('#progress-label').textContent = `답변 ${completed} / ${run.items.length}`;
+      app.querySelector('progress').value = completed;
+      const marker = app.querySelector(`.nav-grid [data-index="${position}"]`);
+      marker.dataset.filled = filled;
+      marker.setAttribute('aria-label', `${position + 1}번 문제${filled ? ', 답변함' : ''}`);
+    }
+
+    function confirmAction(title, message, label, action) {
+      dialog.querySelector('#dialog-title').textContent = title;
+      dialog.querySelector('#dialog-text').textContent = message;
+      dialog.querySelector('#dialog-confirm').textContent = label;
+      dialog.returnValue = 'cancel';
+      dialog.addEventListener('close', () => {
+        if (dialog.returnValue === 'confirm') action();
+      }, { once: true });
+      dialog.showModal();
+    }
+
+    function start(course) {
+      const run = makeSession(banks[course.id], configurations.get(course.id));
+      if (!run.items.length) return;
+      sessions.set(course.id, run);
+      render('#question-title');
+    }
+
+    app.addEventListener('input', event => {
+      const form = event.target.form;
+      if (form?.id === 'settings') {
+        const { name, type, checked, value } = event.target;
+        configurations.get(currentCourse.id)[name] = type === 'checkbox' ? checked : value;
+        refreshCount(currentCourse);
+      } else if (form?.id === 'answer-form') {
+        updateAnswer(sessions.get(currentCourse.id), form);
+      }
+    });
+
+    app.addEventListener('submit', event => {
+      event.preventDefault();
+      if (event.target.id === 'settings') return start(currentCourse);
+      if (event.target.id !== 'answer-form') return;
+      const run = sessions.get(currentCourse.id);
+      if (run.settings.timing !== 'instant' || run.checked.has(run.position)) return;
+      updateAnswer(run, event.target);
+      if (!canGrade(run.items[run.position], run.answers.get(run.position))) return;
+      run.checked.add(run.position);
+      render('#feedback');
+    });
+
+    app.addEventListener('click', event => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const course = currentCourse;
+      const run = sessions.get(course.id);
+      switch (button.dataset.action) {
+        case 'move': {
+          const position = Number(button.dataset.index);
+          if (position < 0 || position >= run.items.length) return;
+          run.position = position;
+          render('#question-title');
+          window.scrollTo(0, 0);
+          break;
+        }
+        case 'finish': {
+          const finish = () => { run.finished = true; render(); window.scrollTo(0, 0); };
+          const remaining = run.items.filter((item, index) => !canGrade(item, run.answers.get(index))).length;
+          if (remaining) confirmAction('퀴즈를 마칠까요?', `${remaining}문제가 미응답으로 기록돼요.`, '마치기', finish);
+          else finish();
+          break;
+        }
+        case 'reset': {
+          const reset = () => { sessions.delete(course.id); render(); window.scrollTo(0, 0); };
+          if (!run.finished && run.answers.size) confirmAction('풀이 설정으로 돌아갈까요?', '지금까지 입력한 답이 지워져요.', '돌아가기', reset);
+          else reset();
+          break;
+        }
+        case 'restart':
+          start(course);
+          window.scrollTo(0, 0);
+          break;
+      }
+    });
+
+    window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+    render(null);
+  </script>
+</body>
+</html>
