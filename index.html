@@ -2582,6 +2582,10 @@
       return type === 'definition' && course.verseRecital ? '전체 암송' : typeNames[type];
     }
 
+    function canRetryDefinition(course, item) {
+      return course.id === 'ai-web' && item?.type === 'definition';
+    }
+
     function escape(value) {
       const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
       return String(value).replace(/[&<>"']/g, character => entities[character]);
@@ -2781,6 +2785,7 @@
           <div class="actions">
             <button type="button" class="btn secondary" data-action="move" data-index="${position - 1}"${position === 0 ? ' disabled' : ''}>이전</button>
             <button type="button" class="btn secondary" data-action="move" data-index="${position + 1}"${position === items.length - 1 ? ' disabled' : ''}>다음</button>
+            ${canRetryDefinition(course, item) ? `<button type="button" class="btn secondary" id="retry-definition" data-action="retry-definition" data-index="${position}"${answer ? '' : ' disabled'}>이 문제 다시 풀기</button>` : ''}
             ${instant && !graded ? `<button class="btn primary end" id="check-answer" type="submit" form="answer-form"${canGrade(item, answer) ? '' : ' disabled'}>정답 확인</button>` : ''}
           </div>
         </section>
@@ -2804,7 +2809,8 @@
         const format = question[type];
         const prompt = type === 'blank' ? [format.prompt, format.template.replaceAll('{{blank}}', '[빈칸]')].filter(Boolean).join('\n') : format.prompt;
         const context = type === 'choice' ? questionContext(question.choice.context) : '';
-        return `<details class="review"><summary>${index + 1}번 · ${statusNames[grade]}</summary><p class="review-prompt question-text">${escape(prompt)}</p>${context}${feedback(course, item, answer, run.settings.explanations, true)}</details>`;
+        const retry = canRetryDefinition(course, item) ? `<div class="actions"><button type="button" class="btn secondary" data-action="retry-definition" data-index="${index}">이 문제 다시 풀기</button></div>` : '';
+        return `<details class="review"><summary>${index + 1}번 · ${statusNames[grade]}</summary><p class="review-prompt question-text">${escape(prompt)}</p>${context}${feedback(course, item, answer, run.settings.explanations, true)}${retry}</details>`;
       }).join('');
       return `${runHeading(course, run.settings, '채점 결과')}<section class="panel" aria-labelledby="result-title">
         <h2 id="result-title">${run.items.length}문제 중 ${counts.correct}문제 정답</h2><div class="stats">
@@ -2844,6 +2850,8 @@
       const filled = canGrade(item, answer);
       const check = app.querySelector('#check-answer');
       if (check) check.disabled = !filled;
+      const retry = app.querySelector('#retry-definition');
+      if (retry) retry.disabled = !answer;
       const completed = run.items.filter((entry, index) => canGrade(entry, run.answers.get(index))).length;
       app.querySelector('#progress-label').textContent = `답변 ${completed} / ${run.items.length}`;
       app.querySelector('progress').value = completed;
@@ -2925,6 +2933,17 @@
           const reset = () => { sessions.delete(course.id); render(); window.scrollTo(0, 0); };
           if (!run.finished && run.answers.size) confirmAction('풀이 설정으로 돌아갈까요?', '지금까지 입력한 답이 지워져요.', '돌아가기', reset);
           else reset();
+          break;
+        }
+        case 'retry-definition': {
+          const position = Number(button.dataset.index);
+          if (!canRetryDefinition(course, run.items[position])) return;
+          run.answers.delete(position);
+          run.checked.delete(position);
+          run.position = position;
+          run.finished = false;
+          render('textarea[name="definition"]');
+          window.scrollTo(0, 0);
           break;
         }
         case 'restart':
