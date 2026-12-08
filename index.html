@@ -106,6 +106,10 @@
     .definition-input { display: block; width: 100%; min-height: 6.75rem; margin-top: .8rem; padding: .65rem .8rem; resize: vertical; background: #f4faf5; color: var(--ink); border: 1px solid #86aa92; border-radius: 10px; }
     .definition-input:disabled { opacity: 1; }
     .definition-hint { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
+    .word-sentence { margin-top: .75rem; line-height: 2.2; }
+    .word-slot { display: inline-block; vertical-align: middle; min-height: 36px; max-width: 100%; padding: .16rem .55rem; border: 1px solid #86aa92; border-radius: 7px; background: #eaf5ed; color: var(--green-dark); font-weight: 700; line-height: 1.4; }
+    .word-slot.empty { min-width: 4.3rem; color: var(--muted); background: #f4faf5; border-style: dashed; }
+    .word-options { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
     .feedback { margin-top: 1rem; padding: .9rem; border-radius: 11px; border: 1px solid var(--line); background: #f0f6f2; }
     .feedback p + p { margin-top: .35rem; }
     .feedback .status { font-weight: 800; }
@@ -210,6 +214,18 @@
         "prompt": "Circuit Breaker",
         "answer": "외부 장애 발생 시 요청 호출을 즉시 차단하여 연쇄 장애 전파를 막는 장애 격리 패턴"
       },
+      "wordBank": {
+        "targets": [
+          "연쇄 장애 전파",
+          "요청 호출",
+          "즉시 차단"
+        ],
+        "distractors": [
+          "정적 콘텐츠",
+          "서버 자원",
+          "자동 배포"
+        ]
+      },
       "explanation": "암기 핵심어 · 요청 호출 / 연쇄 장애 전파",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 1번"
     },
@@ -250,6 +266,18 @@
         "prompt": "Kafka",
         "answer": "대량의 실시간 이벤트를 고성능으로 게시·구독하여 분산 저장하는 이벤트 스트리밍 플랫폼"
       },
+      "wordBank": {
+        "targets": [
+          "게시·구독",
+          "이벤트 스트리밍",
+          "분산 저장"
+        ],
+        "distractors": [
+          "트래픽 분산",
+          "정적 콘텐츠",
+          "상호 검증"
+        ]
+      },
       "explanation": "암기 핵심어 · 게시·구독 / 이벤트 스트리밍",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 2번"
     },
@@ -286,6 +314,18 @@
       "definition": {
         "prompt": "Load Balancing",
         "answer": "특정 서버에 트래픽이 집중되어 과부하가 걸리지 않도록 여러 서버에 네트워크 트래픽을 균등하게 분산시키는 기술"
+      },
+      "wordBank": {
+        "targets": [
+          "균등하게 분산",
+          "네트워크 트래픽",
+          "과부하"
+        ],
+        "distractors": [
+          "수평 분할",
+          "서버 자원",
+          "상태 관리"
+        ]
       },
       "explanation": "암기 핵심어 · 네트워크 트래픽 / 균등하게 분산",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 3번"
@@ -324,6 +364,18 @@
         "prompt": "Bounded Context",
         "answer": "비즈니스 도메인 중심 설계 및 유비쿼터스 언어가 통용되는 경계 맥락"
       },
+      "wordBank": {
+        "targets": [
+          "유비쿼터스 언어",
+          "비즈니스 도메인",
+          "경계 맥락"
+        ],
+        "distractors": [
+          "소규모 서비스",
+          "네트워크 위치",
+          "데이터 일관성"
+        ]
+      },
       "explanation": "암기 핵심어 · 비즈니스 도메인 / 유비쿼터스 언어",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 4번"
     },
@@ -360,6 +412,18 @@
       "definition": {
         "prompt": "CDN(Content Delivery Network)",
         "answer": "지리적으로 분산된 캐시 서버를 통해 사용자와 가까운 위치에서 정적 콘텐츠를 빠르게 전송하는 네트워크 시스템"
+      },
+      "wordBank": {
+        "targets": [
+          "캐시 서버",
+          "정적 콘텐츠",
+          "지리적으로 분산된"
+        ],
+        "distractors": [
+          "서버 자원",
+          "전송 구간",
+          "독립된 DB"
+        ]
       },
       "explanation": "암기 핵심어 · 캐시 서버 / 정적 콘텐츠",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 5번"
@@ -398,6 +462,18 @@
         "prompt": "SAGA Pattern",
         "answer": "MSA 환경에서 각 서비스의 로컬 트랜잭션과 실패 시 보상 트랜잭션을 연결해 데이터 일관성을 유지하는 패턴"
       },
+      "wordBank": {
+        "targets": [
+          "보상 트랜잭션",
+          "로컬 트랜잭션",
+          "데이터 일관성"
+        ],
+        "distractors": [
+          "자동 배포",
+          "이벤트 스트리밍",
+          "수평 분할"
+        ]
+      },
       "explanation": "암기 핵심어 · 로컬 트랜잭션 / 보상 트랜잭션",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 6번"
     },
@@ -435,6 +511,18 @@
         "prompt": "Sharding",
         "answer": "대용량 데이터의 부하를 줄이기 위해 특정 기준(샤드 키)에 따라 데이터를 여러 독립된 DB로 수평 분할하는 기술"
       },
+      "wordBank": {
+        "targets": [
+          "샤드 키",
+          "수평 분할",
+          "독립된 DB"
+        ],
+        "distractors": [
+          "캐시 서버",
+          "네트워크 위치",
+          "데이터 일관성"
+        ]
+      },
       "explanation": "암기 핵심어 · 샤드 키 / 수평 분할",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 7번"
     },
@@ -469,6 +557,18 @@
       "definition": {
         "prompt": "mTLS",
         "answer": "통신하는 양쪽 서비스가 서로의 증명서를 상호 검증하여 전송 구간을 TLS로 암호화하는 보안 프로토콜"
+      },
+      "wordBank": {
+        "targets": [
+          "상호 검증",
+          "TLS",
+          "증명서"
+        ],
+        "distractors": [
+          "라우팅",
+          "SSL 종단",
+          "인증/인가"
+        ]
       },
       "explanation": "암기 핵심어 · 증명서 / TLS",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 8번"
@@ -508,6 +608,18 @@
         "prompt": "Observability",
         "answer": "시스템 내부 상태를 Metrics, Logs, Traces를 통해 다각도로 관찰하고 추론하는 능력"
       },
+      "wordBank": {
+        "targets": [
+          "Metrics",
+          "Logs",
+          "Traces"
+        ],
+        "distractors": [
+          "Alerts",
+          "Events",
+          "Requests"
+        ]
+      },
       "explanation": "암기 핵심어 · Metrics / Logs / Traces",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 9번"
     },
@@ -544,6 +656,18 @@
       "definition": {
         "prompt": "Auto Scaling",
         "answer": "트래픽이나 시스템 부하에 따라 서버 자원을 자동으로 확장하거나 축소하는 인프라 기술"
+      },
+      "wordBank": {
+        "targets": [
+          "확장하거나 축소",
+          "서버 자원",
+          "시스템 부하"
+        ],
+        "distractors": [
+          "균등하게 분산",
+          "캐시 서버",
+          "상태 관리"
+        ]
       },
       "explanation": "암기 핵심어 · 서버 자원 / 확장하거나 축소",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 10번"
@@ -582,6 +706,18 @@
         "prompt": "Service Discovery",
         "answer": "동적으로 생성되고 사라지는 MSA 환경에서 각 서비스의 네트워크 위치를 자동으로 등록하고 탐지해 주는 메커니즘"
       },
+      "wordBank": {
+        "targets": [
+          "등록하고 탐지",
+          "네트워크 위치",
+          "동적으로 생성되고 사라지는"
+        ],
+        "distractors": [
+          "라우팅",
+          "상태 관리",
+          "자동 배포"
+        ]
+      },
       "explanation": "암기 핵심어 · 네트워크 위치 / 등록하고 탐지",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 11번"
     },
@@ -619,6 +755,18 @@
         "prompt": "Microservices",
         "answer": "애플리케이션을 독립적으로 배포 및 확장 가능한 소규모 서비스 집합으로 분할하는 아키텍처"
       },
+      "wordBank": {
+        "targets": [
+          "독립적으로 배포 및 확장",
+          "소규모 서비스",
+          "집합으로 분할"
+        ],
+        "distractors": [
+          "수평 분할",
+          "코드와 의존성",
+          "경계 맥락"
+        ]
+      },
       "explanation": "암기 핵심어 · 독립적으로 배포 및 확장 / 소규모 서비스",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 12번"
     },
@@ -655,6 +803,18 @@
       "definition": {
         "prompt": "Container",
         "answer": "코드와 의존성을 하나로 패키징하여 OS 커널 수준에서 격리 실행하는 불변 단위"
+      },
+      "wordBank": {
+        "targets": [
+          "OS 커널",
+          "코드와 의존성",
+          "격리 실행"
+        ],
+        "distractors": [
+          "데이터 일관성",
+          "전송 구간",
+          "자동 배포"
+        ]
       },
       "explanation": "암기 핵심어 · 코드와 의존성 / OS 커널",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 13번"
@@ -697,6 +857,18 @@
         "prompt": "API Gateway",
         "answer": "클라이언트의 모든 요청을 받아 라우팅, 인증/인가, SSL 종단 등을 처리하는 단일 관문"
       },
+      "wordBank": {
+        "targets": [
+          "라우팅",
+          "인증/인가",
+          "SSL 종단"
+        ],
+        "distractors": [
+          "TLS",
+          "상호 검증",
+          "상태 관리"
+        ]
+      },
       "explanation": "암기 핵심어 · 라우팅 / 인증/인가 / SSL 종단",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 14번"
     },
@@ -736,6 +908,18 @@
       "definition": {
         "prompt": "Kubernetes",
         "answer": "컨테이너화된 애플리케이션의 자동 배포, 스케일링, 상태 관리를 제공하는 오케스트레이션 플랫폼"
+      },
+      "wordBank": {
+        "targets": [
+          "자동 배포",
+          "스케일링",
+          "상태 관리"
+        ],
+        "distractors": [
+          "코드와 의존성",
+          "격리 실행",
+          "서버 자원"
+        ]
       },
       "explanation": "암기 핵심어 · 자동 배포 / 스케일링 / 상태 관리",
       "source": "26-2 AI웹개발II 기말고사 (학습지) · 1쪽 15번"
@@ -2512,6 +2696,8 @@
 }
   </script>
   <script id="quiz-engine">
+    const wordStages = [1, 2, 3];
+
     function shuffle(values, random) {
       const shuffled = [...values];
       for (let index = shuffled.length - 1; index > 0; index -= 1) {
@@ -2521,12 +2707,33 @@
       return shuffled;
     }
 
+    function makeWordBankItem(question, settings, random) {
+      const { prompt, answer } = question.definition;
+      const stage = Number(settings.wordStage);
+      const targets = question.wordBank.targets.slice(0, wordStages.includes(stage) ? stage : wordStages[0]);
+      const locations = targets.map(word => ({ word, index: answer.indexOf(word) })).sort((left, right) => left.index - right.index);
+      let cursor = 0;
+      let template = '';
+      for (const { word, index } of locations) {
+        template += answer.slice(cursor, index) + '{{blank}}';
+        cursor = index + word.length;
+      }
+      template += answer.slice(cursor);
+      const blank = { prompt, template, answers: locations.map(({ word }) => [word]) };
+      const options = [...targets, ...question.wordBank.distractors].sort();
+      return {
+        type: 'blank', question: { ...question, blank },
+        wordOptions: settings.shuffleChoices ? shuffle(options, random) : options
+      };
+    }
+
     function makeSession(bank, settings, random = Math.random) {
       const eligible = bank.filter(question => settings.mode === 'mixed' || question[settings.mode]);
       const ordered = settings.shuffleQuestions ? shuffle(eligible, random) : eligible;
       let mixedIndex = 0;
       const items = ordered.map(question => {
         let type = settings.mode;
+        if (type === 'wordBank') return makeWordBankItem(question, settings, random);
         if (type === 'mixed') {
           const formats = ['choice', 'blank', 'definition'].filter(format => question[format]);
           type = formats[mixedIndex % formats.length];
@@ -2570,13 +2777,14 @@
     const configurations = new Map(courses.map(course => [course.id, {
       mode: course.defaultMode ?? (banks[course.id].some(question => question.definition) ? 'definition' : 'choice'),
       chapter: 'all',
+      wordStage: '1',
       shuffleQuestions: false, shuffleChoices: false, timing: 'later', explanations: true
     }]));
     const sessions = new Map();
     const app = document.querySelector('#app');
     const links = document.querySelector('#links');
     const dialog = document.querySelector('#dialog');
-    const typeNames = { choice: '객관식', blank: '빈칸 채우기', definition: '정의 통째로 쓰기' };
+    const typeNames = { choice: '객관식', blank: '빈칸 채우기', wordBank: '단계별 빈칸', definition: '정의 통째로 쓰기' };
     const statusNames = { correct: '정답', incorrect: '오답', unanswered: '미응답' };
     let currentCourse;
 
@@ -2628,14 +2836,16 @@
       const chapters = [...new Set(bank.map(question => question.origin?.chapter).filter(Number.isInteger))];
       const chapterOptions = [['all', '전체'], ...chapters.map(chapter => [String(chapter), `${chapter}장`])];
       const formats = Object.keys(typeNames)
-        .filter(type => bank.length ? bank.some(question => question[type]) : type !== 'definition')
+        .filter(type => bank.length ? bank.some(question => question[type]) : ['choice', 'blank'].includes(type))
         .map(type => [type, typeName(course, type)]);
+      const hasWordBank = formats.some(([format]) => format === 'wordBank');
       if (formats.length > 1) formats.push(['mixed', '혼합']);
-      const showChoiceShuffle = formats.some(([format]) => format === 'choice');
+      const showChoiceShuffle = hasWordBank || formats.some(([format]) => format === 'choice');
       return `${heading(course, '풀이 설정')}<div class="cols">
         <form id="settings" class="panel" aria-label="풀이 설정">
           ${chapters.length > 1 ? `<div class="setting"><fieldset><legend>출제 범위</legend>${segments('chapter', chapterOptions, settings.chapter)}</fieldset></div>` : ''}
           <div class="setting"><fieldset><legend>문제 형식</legend>${segments('mode', formats, settings.mode)}</fieldset></div>
+          ${hasWordBank ? `<div class="setting" id="word-stages" hidden><fieldset><legend>빈칸 개수</legend>${segments('wordStage', wordStages.map(stage => [String(stage), `${stage}단계 · ${stage}개`]), settings.wordStage)}</fieldset></div>` : ''}
           <div class="setting"><fieldset><legend>출제 순서</legend>${toggle('shuffleQuestions', '문제 순서 섞기', settings.shuffleQuestions)}${showChoiceShuffle ? toggle('shuffleChoices', '선택지 순서 섞기', settings.shuffleChoices) : ''}</fieldset></div>
           <div class="setting"><fieldset><legend>채점 방식</legend>${segments('timing', [['later', '제출 후 한 번에'], ['instant', '문제마다 바로']], settings.timing)}</fieldset></div>
           <div class="setting">${toggle('explanations', '채점 후 해설 보기', settings.explanations)}</div>
@@ -2657,17 +2867,37 @@
       app.querySelector('#question-count').textContent = count ? `${count}문제를 풀 수 있어요.`
         : bank.length ? '이 형식의 문제가 없어요. 다른 형식을 선택해 주세요.' : '학습 자료가 들어오면 문제를 풀 수 있어요.';
       app.querySelector('#start').disabled = count === 0;
-      const usesChoices = mode === 'choice' || mode === 'mixed';
+      const wordStage = app.querySelector('#word-stages');
+      if (wordStage) wordStage.hidden = mode !== 'wordBank';
+      const canShuffle = mode === 'wordBank' ? bank.some(question => question.wordBank)
+        : (mode === 'choice' || mode === 'mixed') && bank.some(question => question.choice);
       const shuffleChoices = app.querySelector('[name="shuffleChoices"]');
-      if (shuffleChoices) shuffleChoices.disabled = !usesChoices || !bank.some(question => question.choice);
+      if (shuffleChoices) shuffleChoices.disabled = !canShuffle;
     }
 
     function runHeading(course, settings, label) {
+      if (settings.mode === 'wordBank') return heading(course, `${escape(settings.wordStage)}단계 · ${label}`);
       const scope = settings.chapter === 'all' ? '' : `${escape(settings.chapter)}장 · `;
       return heading(course, scope + label);
     }
 
+    function wordBankFields(item, answer, graded) {
+      const { blank } = item.question;
+      const picked = answer ?? blank.answers.map(() => '');
+      const sentence = blank.template.split('{{blank}}').map((part, index) => {
+        if (index === 0) return escape(part);
+        const position = index - 1;
+        const word = picked[position];
+        return `<button type="button" class="word-slot${word ? '' : ' empty'}" data-action="clear-word" data-index="${position}" aria-label="빈칸 ${index}${word ? `, ${escape(word)}` : ''}"${graded || !word ? ' disabled' : ''}>${escape(word || `빈칸 ${index}`)}</button><input type="hidden" name="blank" value="${escape(word)}">${escape(part)}`;
+      }).join('');
+      const options = item.wordOptions.map((word, index) => `<button type="button" class="btn secondary" data-action="choose-word" data-index="${index}"${graded || !picked.includes('') || picked.includes(word) ? ' disabled' : ''}>${escape(word)}</button>`).join('');
+      return `<h2 id="question-title" tabindex="-1">${escape(blank.prompt)}</h2><p class="question-text word-sentence">${sentence}</p>
+        ${graded ? '' : '<p class="definition-hint">보기를 눌러 왼쪽부터 채우세요. 채운 단어를 다시 누르면 뺄 수 있어요.</p>'}
+        <div class="word-options" role="group" aria-label="단어 보기">${options}</div>`;
+    }
+
     function questionFields(course, item, answer, graded, index) {
+      if (item.wordOptions) return wordBankFields(item, answer, graded);
       if (item.type === 'definition') {
         const label = course.verseRecital ? '구절 전체' : '정의 전체';
         const placeholder = course.verseRecital ? '기억나는 구절 전체를 적어 보세요.' : '학습지의 정의를 기억나는 대로 적어 보세요.';
@@ -2759,11 +2989,11 @@
       } else {
         selected = answer?.some(value => value.trim()) ? answer.map(value => value.trim() || '—').join(' / ') : '';
       }
-      const fullVerse = course.verseRecital && item.type === 'blank' ? question.definition?.answer : '';
+      const fullText = (course.verseRecital || item.wordOptions) && item.type === 'blank' ? question.definition?.answer : '';
       return `<div class="feedback" data-grade="${grade}"${forReview ? '' : ' id="feedback" tabindex="-1"'}>
         ${forReview ? `<p class="answer-text"><b>내 답</b> ${escape(selected?.trim() || '—')}</p>` : `<p class="status">${statusNames[grade]}</p>`}
         <p class="answer-text"><b>정답</b> ${escape(correct)}</p>
-        ${fullVerse ? `<p class="answer-text"><b>구절 전체</b> ${escape(fullVerse)}</p>` : ''}
+        ${fullText ? `<p class="answer-text"><b>${course.verseRecital ? '구절 전체' : '정의 전체'}</b> ${escape(fullText)}</p>` : ''}
         ${showExplanation ? explanationNotes(question) : ''}
       </div>`;
     }
@@ -2777,10 +3007,11 @@
       const graded = checked.has(position);
       const completed = items.filter((entry, index) => canGrade(entry, answers.get(index))).length;
       const instant = settings.timing === 'instant';
+      const questionType = item.wordOptions ? typeNames.wordBank : typeName(course, item.type);
       return `${runHeading(course, settings, instant ? '문제마다 바로 채점' : '제출 후 한 번에 채점')}<div class="cols">
         <section class="panel" aria-labelledby="question-title">
           <div class="progress-line"><span id="progress-label">답변 ${completed} / ${items.length}</span><progress value="${completed}" max="${items.length}" aria-labelledby="progress-label"></progress></div>
-          <p class="question-type">${position + 1}번 문제 · ${typeName(course, item.type)}${origin ? ` · ${chapter}원본 ${escape(origin.number)}번` : ''}</p>
+          <p class="question-type">${position + 1}번 문제 · ${questionType}${origin ? ` · ${chapter}원본 ${escape(origin.number)}번` : ''}</p>
           <form id="answer-form">${questionFields(course, item, answer, graded, position)}
             ${graded ? feedback(course, item, answer, settings.explanations) : ''}
           </form>
@@ -2803,6 +3034,8 @@
 
     function resultPage(course, run) {
       const counts = { correct: 0, incorrect: 0, unanswered: 0 };
+      const nextStage = Number(run.settings.wordStage) + 1;
+      const progression = run.settings.mode === 'wordBank' ? `<div class="actions"><button type="button" class="btn primary" data-action="next-word-stage">${wordStages.includes(nextStage) ? `${nextStage}단계 풀기` : '정의 통째로 쓰기'}</button></div>` : '';
       const review = run.items.map((item, index) => {
         const answer = run.answers.get(index);
         const grade = gradeAnswer(item, answer);
@@ -2817,7 +3050,7 @@
       return `${runHeading(course, run.settings, '채점 결과')}<section class="panel" aria-labelledby="result-title">
         <h2 id="result-title">${run.items.length}문제 중 ${counts.correct}문제 정답</h2><div class="stats">
         ${Object.entries(counts).map(([grade, count]) => `<div class="stat">${statusNames[grade]}<strong>${count}</strong></div>`).join('')}</div>
-        <h2>문제별 결과</h2>${review}
+        ${progression}<h2>문제별 결과</h2>${review}
         <div class="actions"><button type="button" class="btn primary" data-action="restart">다시 풀기</button><button type="button" class="btn secondary" data-action="reset">풀이 설정</button><a class="btn secondary" href="#home">과목 선택</a></div>
       </section>`;
     }
@@ -2916,6 +3149,28 @@
       const course = currentCourse;
       const run = sessions.get(course.id);
       switch (button.dataset.action) {
+        case 'choose-word':
+        case 'clear-word': {
+          const { position } = run;
+          const item = run.items[position];
+          if (!item.wordOptions || run.checked.has(position)) return;
+          const picked = [...(run.answers.get(position) ?? item.question.blank.answers.map(() => ''))];
+          const index = Number(button.dataset.index);
+          if (button.dataset.action === 'choose-word') {
+            const word = item.wordOptions[index];
+            const slot = picked.indexOf('');
+            if (!word || slot === -1 || picked.includes(word)) return;
+            picked[slot] = word;
+          } else {
+            if (!picked[index]) return;
+            picked[index] = '';
+          }
+          run.answers.set(position, picked);
+          const focus = picked.includes('') ? '.word-options button:not(:disabled)'
+            : run.settings.timing === 'instant' ? '#check-answer' : '.word-slot:not(:disabled)';
+          render(focus);
+          break;
+        }
         case 'move': {
           const position = Number(button.dataset.index);
           if (position < 0 || position >= run.items.length) return;
@@ -2945,6 +3200,16 @@
           run.position = position;
           run.finished = false;
           render('textarea[name="definition"]');
+          window.scrollTo(0, 0);
+          break;
+        }
+        case 'next-word-stage': {
+          if (!run.finished || run.settings.mode !== 'wordBank') return;
+          const nextStage = Number(run.settings.wordStage) + 1;
+          const settings = configurations.get(course.id);
+          if (wordStages.includes(nextStage)) settings.wordStage = String(nextStage);
+          else settings.mode = 'definition';
+          start(course);
           window.scrollTo(0, 0);
           break;
         }
