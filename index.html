@@ -2567,6 +2567,7 @@
     const banks = JSON.parse(document.querySelector('#question-bank').textContent);
     const configurations = new Map(courses.map(course => [course.id, {
       mode: course.defaultMode ?? (banks[course.id].some(question => question.definition) ? 'definition' : 'choice'),
+      chapter: 'all',
       shuffleQuestions: false, shuffleChoices: false, timing: 'later', explanations: true
     }]));
     const sessions = new Map();
@@ -2618,6 +2619,8 @@
     function settingsPage(course) {
       const settings = configurations.get(course.id);
       const bank = banks[course.id];
+      const chapters = [...new Set(bank.map(question => question.origin?.chapter).filter(Number.isInteger))];
+      const chapterOptions = [['all', '전체'], ...chapters.map(chapter => [String(chapter), `${chapter}장`])];
       const formats = Object.keys(typeNames)
         .filter(type => bank.length ? bank.some(question => question[type]) : type !== 'definition')
         .map(type => [type, typeName(course, type)]);
@@ -2625,6 +2628,7 @@
       const showChoiceShuffle = formats.some(([format]) => format === 'choice');
       return `${heading(course, '풀이 설정')}<div class="cols">
         <form id="settings" class="panel" aria-label="풀이 설정">
+          ${chapters.length > 1 ? `<div class="setting"><fieldset><legend>출제 범위</legend>${segments('chapter', chapterOptions, settings.chapter)}</fieldset></div>` : ''}
           <div class="setting"><fieldset><legend>문제 형식</legend>${segments('mode', formats, settings.mode)}</fieldset></div>
           <div class="setting"><fieldset><legend>출제 순서</legend>${toggle('shuffleQuestions', '문제 순서 섞기', settings.shuffleQuestions)}${showChoiceShuffle ? toggle('shuffleChoices', '선택지 순서 섞기', settings.shuffleChoices) : ''}</fieldset></div>
           <div class="setting"><fieldset><legend>채점 방식</legend>${segments('timing', [['later', '제출 후 한 번에'], ['instant', '문제마다 바로']], settings.timing)}</fieldset></div>
@@ -2634,9 +2638,15 @@
       </div>`;
     }
 
+    function selectedQuestions(course) {
+      const bank = banks[course.id];
+      const { chapter } = configurations.get(course.id);
+      return chapter === 'all' ? bank : bank.filter(question => String(question.origin?.chapter) === chapter);
+    }
+
     function refreshCount(course) {
       const { mode } = configurations.get(course.id);
-      const bank = banks[course.id];
+      const bank = selectedQuestions(course);
       const count = mode === 'mixed' ? bank.length : bank.filter(question => question[mode]).length;
       app.querySelector('#question-count').textContent = count ? `${count}문제를 풀 수 있어요.`
         : bank.length ? '이 형식의 문제가 없어요. 다른 형식을 선택해 주세요.' : '학습 자료가 들어오면 문제를 풀 수 있어요.';
@@ -2644,6 +2654,11 @@
       const usesChoices = mode === 'choice' || mode === 'mixed';
       const shuffleChoices = app.querySelector('[name="shuffleChoices"]');
       if (shuffleChoices) shuffleChoices.disabled = !usesChoices || !bank.some(question => question.choice);
+    }
+
+    function runHeading(course, settings, label) {
+      const scope = settings.chapter === 'all' ? '' : `${escape(settings.chapter)}장 · `;
+      return heading(course, scope + label);
     }
 
     function questionFields(course, item, answer, graded, index) {
@@ -2756,7 +2771,7 @@
       const graded = checked.has(position);
       const completed = items.filter((entry, index) => canGrade(entry, answers.get(index))).length;
       const instant = settings.timing === 'instant';
-      return `${heading(course, instant ? '문제마다 바로 채점' : '제출 후 한 번에 채점')}<div class="cols">
+      return `${runHeading(course, settings, instant ? '문제마다 바로 채점' : '제출 후 한 번에 채점')}<div class="cols">
         <section class="panel" aria-labelledby="question-title">
           <div class="progress-line"><span id="progress-label">답변 ${completed} / ${items.length}</span><progress value="${completed}" max="${items.length}" aria-labelledby="progress-label"></progress></div>
           <p class="question-type">${position + 1}번 문제 · ${typeName(course, item.type)}${origin ? ` · ${chapter}원본 ${escape(origin.number)}번` : ''}</p>
@@ -2791,7 +2806,7 @@
         const context = type === 'choice' ? questionContext(question.choice.context) : '';
         return `<details class="review"><summary>${index + 1}번 · ${statusNames[grade]}</summary><p class="review-prompt question-text">${escape(prompt)}</p>${context}${feedback(course, item, answer, run.settings.explanations, true)}</details>`;
       }).join('');
-      return `${heading(course, '채점 결과')}<section class="panel" aria-labelledby="result-title">
+      return `${runHeading(course, run.settings, '채점 결과')}<section class="panel" aria-labelledby="result-title">
         <h2 id="result-title">${run.items.length}문제 중 ${counts.correct}문제 정답</h2><div class="stats">
         ${Object.entries(counts).map(([grade, count]) => `<div class="stat">${statusNames[grade]}<strong>${count}</strong></div>`).join('')}</div>
         <h2>문제별 결과</h2>${review}
@@ -2849,7 +2864,7 @@
     }
 
     function start(course) {
-      const run = makeSession(banks[course.id], configurations.get(course.id));
+      const run = makeSession(selectedQuestions(course), configurations.get(course.id));
       if (!run.items.length) return;
       sessions.set(course.id, run);
       render('#question-title');
