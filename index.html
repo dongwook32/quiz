@@ -220,7 +220,9 @@
         "targets": [
           "연쇄 장애 전파",
           "요청 호출",
-          "즉시 차단"
+          "즉시 차단",
+          "외부 장애",
+          "장애 격리 패턴"
         ],
         "distractors": [
           "정적 콘텐츠",
@@ -272,7 +274,9 @@
         "targets": [
           "게시·구독",
           "이벤트 스트리밍",
-          "분산 저장"
+          "분산 저장",
+          "실시간 이벤트",
+          "고성능으로"
         ],
         "distractors": [
           "트래픽 분산",
@@ -321,7 +325,9 @@
         "targets": [
           "균등하게 분산",
           "네트워크 트래픽",
-          "과부하"
+          "과부하",
+          "여러 서버",
+          "특정 서버"
         ],
         "distractors": [
           "수평 분할",
@@ -370,7 +376,9 @@
         "targets": [
           "유비쿼터스 언어",
           "비즈니스 도메인",
-          "경계 맥락"
+          "경계 맥락",
+          "중심 설계",
+          "통용되는"
         ],
         "distractors": [
           "소규모 서비스",
@@ -419,7 +427,9 @@
         "targets": [
           "캐시 서버",
           "정적 콘텐츠",
-          "지리적으로 분산된"
+          "지리적으로 분산된",
+          "가까운 위치",
+          "빠르게 전송"
         ],
         "distractors": [
           "서버 자원",
@@ -468,7 +478,9 @@
         "targets": [
           "보상 트랜잭션",
           "로컬 트랜잭션",
-          "데이터 일관성"
+          "데이터 일관성",
+          "각 서비스",
+          "실패 시"
         ],
         "distractors": [
           "자동 배포",
@@ -517,7 +529,9 @@
         "targets": [
           "샤드 키",
           "수평 분할",
-          "독립된 DB"
+          "독립된 DB",
+          "대용량 데이터",
+          "부하를 줄이기"
         ],
         "distractors": [
           "캐시 서버",
@@ -564,7 +578,9 @@
         "targets": [
           "상호 검증",
           "TLS",
-          "증명서"
+          "증명서",
+          "전송 구간",
+          "양쪽 서비스"
         ],
         "distractors": [
           "라우팅",
@@ -614,7 +630,9 @@
         "targets": [
           "Metrics",
           "Logs",
-          "Traces"
+          "Traces",
+          "시스템 내부 상태",
+          "관찰하고 추론"
         ],
         "distractors": [
           "Alerts",
@@ -663,7 +681,9 @@
         "targets": [
           "확장하거나 축소",
           "서버 자원",
-          "시스템 부하"
+          "시스템 부하",
+          "자동으로",
+          "트래픽"
         ],
         "distractors": [
           "균등하게 분산",
@@ -712,7 +732,9 @@
         "targets": [
           "등록하고 탐지",
           "네트워크 위치",
-          "동적으로 생성되고 사라지는"
+          "동적으로 생성되고 사라지는",
+          "MSA 환경",
+          "자동으로"
         ],
         "distractors": [
           "라우팅",
@@ -761,7 +783,9 @@
         "targets": [
           "독립적으로 배포 및 확장",
           "소규모 서비스",
-          "집합으로 분할"
+          "집합으로 분할",
+          "애플리케이션",
+          "아키텍처"
         ],
         "distractors": [
           "수평 분할",
@@ -810,7 +834,9 @@
         "targets": [
           "OS 커널",
           "코드와 의존성",
-          "격리 실행"
+          "격리 실행",
+          "하나로 패키징",
+          "불변 단위"
         ],
         "distractors": [
           "데이터 일관성",
@@ -863,7 +889,9 @@
         "targets": [
           "라우팅",
           "인증/인가",
-          "SSL 종단"
+          "SSL 종단",
+          "클라이언트",
+          "모든 요청"
         ],
         "distractors": [
           "TLS",
@@ -915,7 +943,9 @@
         "targets": [
           "자동 배포",
           "스케일링",
-          "상태 관리"
+          "상태 관리",
+          "컨테이너화된",
+          "오케스트레이션"
         ],
         "distractors": [
           "코드와 의존성",
@@ -2710,49 +2740,68 @@
       return shuffled;
     }
 
-    function makeWordBankItem(question, settings, random) {
+    function makeMaskedDefinition(question, count, random, previousMask, keepMask = false) {
+      const { prompt, answer } = question.definition;
+      const order = keepMask && previousMask ? previousMask.order : shuffle(question.wordBank.targets, random);
+      if (!keepMask && order.length > count && previousMask?.count === count) {
+        const previousTargets = previousMask.order.slice(0, count);
+        if (order.slice(0, count).every(word => previousTargets.includes(word))) {
+          [order[count - 1], order[count]] = [order[count], order[count - 1]];
+        }
+      }
+      const locations = order.slice(0, count).map(word => ({ word, index: answer.indexOf(word) }))
+        .sort((left, right) => left.index - right.index);
+      let cursor = 0;
+      let template = '';
+      for (const { word, index } of locations) {
+        template += answer.slice(cursor, index) + '{{blank}}';
+        cursor = index + word.length;
+      }
+      template += answer.slice(cursor);
+      const aliases = new Map(question.blank.answers.map(accepted => [accepted[0], accepted]));
+      const answers = locations.map(({ word }) => aliases.get(word) ?? [...new Set([word, word.replace(/\s+/gu, '')])]);
+      return { type: 'blank', question: { ...question, blank: { prompt, template, answers } }, mask: { order, count } };
+    }
+
+    function makeWordBankItem(question, settings, random, previousMask, keepMask) {
       const { prompt, answer } = question.definition;
       const requestedStage = Number(settings.wordStage);
       const stage = wordStages.includes(requestedStage) ? requestedStage : wordStages[0];
-      let template;
+      let item;
       let words;
       let distractors = question.wordBank.distractors;
       if (stage === fullWordStage) {
         words = answer.match(/\S+/gu);
-        template = answer.replace(/\S+/gu, '{{blank}}');
+        const blank = { prompt, template: answer.replace(/\S+/gu, '{{blank}}'), answers: words.map(word => [word]) };
+        item = { type: 'blank', question: { ...question, blank } };
         const candidates = [...new Set(distractors.flatMap(phrase => phrase.split(/\s+/u)))];
         distractors = candidates.filter(word => !words.includes(word)).slice(0, 3);
       } else {
-        const targets = question.wordBank.targets.slice(0, stage);
-        const locations = targets.map(word => ({ word, index: answer.indexOf(word) })).sort((left, right) => left.index - right.index);
-        let cursor = 0;
-        template = '';
-        for (const { word, index } of locations) {
-          template += answer.slice(cursor, index) + '{{blank}}';
-          cursor = index + word.length;
-        }
-        template += answer.slice(cursor);
-        words = locations.map(({ word }) => word);
+        item = makeMaskedDefinition(question, stage, random, previousMask, keepMask);
+        words = item.question.blank.answers.map(([word]) => word);
       }
-      const blank = { prompt, template, answers: words.map(word => [word]) };
       const options = [...words, ...distractors].sort();
       return {
-        type: 'blank', question: { ...question, blank }, wordStage: stage,
+        ...item, wordStage: stage,
         wordOptions: settings.shuffleChoices ? shuffle(options, random) : options
       };
     }
 
-    function makeSession(bank, settings, random = Math.random) {
+    function makeSession(bank, settings, random = Math.random, { previousMasks = new Map(), keepWordBankMasks = false } = {}) {
       const eligible = bank.filter(question => settings.mode === 'mixed' || question[settings.mode]);
       const ordered = settings.shuffleQuestions ? shuffle(eligible, random) : eligible;
       let mixedIndex = 0;
       const items = ordered.map(question => {
         let type = settings.mode;
-        if (type === 'wordBank') return makeWordBankItem(question, settings, random);
+        const previousMask = previousMasks.get(question.id);
+        if (type === 'wordBank') return makeWordBankItem(question, settings, random, previousMask, keepWordBankMasks);
         if (type === 'mixed') {
           const formats = ['choice', 'blank', 'definition'].filter(format => question[format]);
           type = formats[mixedIndex % formats.length];
           if (formats.length > 1) mixedIndex += 1;
+        }
+        if (type === 'blank' && question.wordBank) {
+          return makeMaskedDefinition(question, question.blank.answers.length, random, previousMask);
         }
         if (type !== 'choice') return { question, type };
         const options = question.choice.options.map((label, value) => ({ label, value }));
@@ -2856,6 +2905,7 @@
       shuffleQuestions: false, shuffleChoices: false, timing: 'later', explanations: true
     }]));
     const sessions = new Map();
+    const blankMaskHistories = new Map();
     const app = document.querySelector('#app');
     const links = document.querySelector('#links');
     const dialog = document.querySelector('#dialog');
@@ -3206,9 +3256,14 @@
       dialog.showModal();
     }
 
-    function start(course) {
-      const run = makeSession(selectedQuestions(course), configurations.get(course.id));
+    function start(course, keepWordBankMasks = false) {
+      const previousMasks = blankMaskHistories.get(course.id) ?? new Map();
+      const run = makeSession(selectedQuestions(course), configurations.get(course.id), Math.random, { previousMasks, keepWordBankMasks });
       if (!run.items.length) return;
+      for (const item of run.items) {
+        if (item.mask) previousMasks.set(item.question.id, item.mask);
+      }
+      blankMaskHistories.set(course.id, previousMasks);
       sessions.set(course.id, run);
       render('#question-title');
     }
@@ -3308,7 +3363,7 @@
           const nextStage = Number(run.settings.wordStage) + 1;
           if (!wordStages.includes(nextStage)) return;
           configurations.get(course.id).wordStage = String(nextStage);
-          start(course);
+          start(course, true);
           window.scrollTo(0, 0);
           break;
         }
