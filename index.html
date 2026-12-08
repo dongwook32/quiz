@@ -118,6 +118,7 @@
     .feedback[data-grade="incorrect"] .status { color: var(--wrong); }
     .feedback .source { color: var(--muted); font-size: .875rem; }
     .answer-text { white-space: pre-wrap; }
+    .answer-difference { color: var(--wrong); font-weight: 700; }
     .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
     .actions .end { margin-inline-start: auto; }
     .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: .35rem; margin-block: .75rem; }
@@ -2766,12 +2767,72 @@
       return Array.isArray(answer) && item.question.blank.answers.every((_, index) => Boolean(answer[index]?.trim()));
     }
 
+    function normalizeDefinition(value) {
+      return value.normalize('NFKC').replace(/[\s\p{P}]/gu, '').toLowerCase();
+    }
+
+    function definitionParts(value) {
+      return (value.match(/\s+|\S+/gu) ?? []).map(text => {
+        const normalized = normalizeDefinition(text);
+        return { text, normalized, different: Boolean(normalized) };
+      });
+    }
+
+    function matchingDefinitionWords(answer, correct, row, column) {
+      let answerEnd = row + 1;
+      let correctEnd = column + 1;
+      let answerText = answer[row].normalized;
+      let correctText = correct[column].normalized;
+
+      // Align consecutive words together when the only difference is spacing.
+      while (answerText !== correctText) {
+        if (answerText.startsWith(correctText) && correctEnd < correct.length) {
+          correctText += correct[correctEnd++].normalized;
+        } else if (correctText.startsWith(answerText) && answerEnd < answer.length) {
+          answerText += answer[answerEnd++].normalized;
+        } else {
+          return null;
+        }
+      }
+      return { answerEnd, correctEnd, length: answerText.length };
+    }
+
+    function compareDefinitionWords(answer, correct) {
+      const answerParts = definitionParts(answer);
+      const correctParts = definitionParts(correct);
+      const answerWords = answerParts.filter(part => part.normalized);
+      const correctWords = correctParts.filter(part => part.normalized);
+      const scores = Array.from({ length: answerWords.length + 1 }, () => new Uint32Array(correctWords.length + 1));
+
+      for (let row = answerWords.length - 1; row >= 0; row -= 1) {
+        for (let column = correctWords.length - 1; column >= 0; column -= 1) {
+          const match = matchingDefinitionWords(answerWords, correctWords, row, column);
+          const matched = match ? match.length + scores[match.answerEnd][match.correctEnd] : 0;
+          scores[row][column] = Math.max(scores[row + 1][column], scores[row][column + 1], matched);
+        }
+      }
+
+      let row = 0;
+      let column = 0;
+      while (row < answerWords.length && column < correctWords.length) {
+        const match = matchingDefinitionWords(answerWords, correctWords, row, column);
+        if (match && scores[row][column] === match.length + scores[match.answerEnd][match.correctEnd]) {
+          while (row < match.answerEnd) answerWords[row++].different = false;
+          while (column < match.correctEnd) correctWords[column++].different = false;
+        } else if (scores[row + 1][column] >= scores[row][column + 1]) {
+          row += 1;
+        } else {
+          column += 1;
+        }
+      }
+      return { answer: answerParts, correct: correctParts };
+    }
+
     function gradeAnswer(item, answer) {
       if (!canGrade(item, answer)) return 'unanswered';
       if (item.type === 'choice') return answer === item.question.choice.answer ? 'correct' : 'incorrect';
       if (item.type === 'definition') {
-        const normalize = value => value.normalize('NFKC').replace(/[\s\p{P}]/gu, '').toLowerCase();
-        return normalize(answer) === normalize(item.question.definition.answer) ? 'correct' : 'incorrect';
+        return normalizeDefinition(answer) === normalizeDefinition(item.question.definition.answer) ? 'correct' : 'incorrect';
       }
       const { answers, caseSensitive } = item.question.blank;
       const normalize = value => caseSensitive
@@ -2806,7 +2867,7 @@
       return type === 'definition' && course.verseRecital ? '전체 암송' : typeNames[type];
     }
 
-    function canRetryDefinition(course, item) {
+    function isAiDefinition(course, item) {
       return course.id === 'ai-web' && item?.type === 'definition';
     }
 
@@ -2966,6 +3027,13 @@
       return question.explanation && question.source ? `<p class="answer-text">${escape(question.explanation)}</p><p class="source">출처 · ${escape(question.source)}</p>` : '';
     }
 
+    function highlightDefinitionWords(parts) {
+      return parts.map(({ text, different }) => {
+        const escaped = escape(text);
+        return different ? `<strong class="answer-difference">${escaped}</strong>` : escaped;
+      }).join('');
+    }
+
     function studyEntry(question, index) {
       const { origin, definition, choice, blank } = question;
       const type = definition ? 'definition' : choice ? 'choice' : 'blank';
@@ -3018,9 +3086,13 @@
         selected = answer?.some(value => value.trim()) ? answer.map(value => value.trim() || '—').join(fullSentence ? ' ' : ' / ') : '';
       }
       const fullText = !fullSentence && (course.verseRecital || item.wordOptions) && item.type === 'blank' ? question.definition?.answer : '';
+      const diff = isAiDefinition(course, item) && grade === 'incorrect' ? compareDefinitionWords(selected.trim(), correct) : null;
+      const myAnswer = diff ? highlightDefinitionWords(diff.answer) : escape(selected?.trim() || '—');
+      const correctAnswerText = diff ? highlightDefinitionWords(diff.correct) : escape(correct);
       return `<div class="feedback" data-grade="${grade}"${forReview ? '' : ' id="feedback" tabindex="-1"'}>
-        ${forReview ? `<p class="answer-text"><b>내 답</b> ${escape(selected?.trim() || '—')}</p>` : `<p class="status">${statusNames[grade]}</p>`}
-        <p class="answer-text"><b>정답</b> ${escape(correct)}</p>
+        ${forReview ? '' : `<p class="status">${statusNames[grade]}</p>`}
+        ${forReview || diff ? `<p class="answer-text"><b>내 답</b> ${myAnswer}</p>` : ''}
+        <p class="answer-text"><b>정답</b> ${correctAnswerText}</p>
         ${fullText ? `<p class="answer-text"><b>${course.verseRecital ? '구절 전체' : '정의 전체'}</b> ${escape(fullText)}</p>` : ''}
         ${showExplanation ? explanationNotes(question) : ''}
       </div>`;
@@ -3046,7 +3118,7 @@
           <div class="actions">
             <button type="button" class="btn secondary" data-action="move" data-index="${position - 1}"${position === 0 ? ' disabled' : ''}>이전</button>
             <button type="button" class="btn secondary" data-action="move" data-index="${position + 1}"${position === items.length - 1 ? ' disabled' : ''}>다음</button>
-            ${canRetryDefinition(course, item) ? `<button type="button" class="btn secondary" id="retry-definition" data-action="retry-definition" data-index="${position}"${answer ? '' : ' disabled'}>이 문제 다시 풀기</button>` : ''}
+            ${isAiDefinition(course, item) ? `<button type="button" class="btn secondary" id="retry-definition" data-action="retry-definition" data-index="${position}"${answer ? '' : ' disabled'}>이 문제 다시 풀기</button>` : ''}
             ${instant && !graded ? `<button class="btn primary end" id="check-answer" type="submit" form="answer-form"${canGrade(item, answer) ? '' : ' disabled'}>정답 확인</button>` : ''}
           </div>
         </section>
@@ -3072,7 +3144,7 @@
         const format = question[type];
         const prompt = type === 'blank' && item.wordStage !== fullWordStage ? [format.prompt, format.template.replaceAll('{{blank}}', '[빈칸]')].filter(Boolean).join('\n') : format.prompt;
         const context = type === 'choice' ? questionContext(question.choice.context) : '';
-        const retry = canRetryDefinition(course, item) ? `<div class="actions"><button type="button" class="btn secondary" data-action="retry-definition" data-index="${index}">이 문제 다시 풀기</button></div>` : '';
+        const retry = isAiDefinition(course, item) ? `<div class="actions"><button type="button" class="btn secondary" data-action="retry-definition" data-index="${index}">이 문제 다시 풀기</button></div>` : '';
         return `<details class="review"><summary>${index + 1}번 · ${statusNames[grade]}</summary><p class="review-prompt question-text">${escape(prompt)}</p>${context}${feedback(course, item, answer, run.settings.explanations, true)}${retry}</details>`;
       }).join('');
       return `${runHeading(course, run.settings, '채점 결과')}<section class="panel" aria-labelledby="result-title">
@@ -3222,7 +3294,7 @@
         }
         case 'retry-definition': {
           const position = Number(button.dataset.index);
-          if (!canRetryDefinition(course, run.items[position])) return;
+          if (!isAiDefinition(course, run.items[position])) return;
           run.answers.delete(position);
           run.checked.delete(position);
           run.position = position;
